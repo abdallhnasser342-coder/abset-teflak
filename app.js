@@ -363,7 +363,8 @@ routes.story = function(id){
   screen().appendChild(wrap);
   function paint(say){
     const p = st.pages[page];
-    const cov = (window.COVERS && window.COVERS[st.id]) || null;
+    const pa = (window.PAGE_ART && window.PAGE_ART[st.id]) || null;
+    const cov = (pa && pa[page]) || (window.COVERS && window.COVERS[st.id]) || null;
     $('#rArt',wrap).innerHTML = cov
       ? `<img src="${cov}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:22px">`
       : ART.scene(p.s);
