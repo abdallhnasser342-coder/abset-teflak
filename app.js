@@ -389,7 +389,7 @@ routes.story = function(id){
     if (tmap){
       if (au && !au.paused){ stopAudio(); playBtn.textContent='🔊'; return; }
       if (!au){
-        au = new Audio('audio/story-'+st.id+'.mp3');
+        au = new Audio('story-'+st.id+'.mp3');
         window.__lastAudio = au;
         au.preload = 'auto';
         au.addEventListener('timeupdate', ()=>{
