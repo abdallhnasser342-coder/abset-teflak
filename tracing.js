@@ -65,13 +65,13 @@ window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, {
       </div>
       <div class="row" id="trRow" style="gap:6px;flex-wrap:nowrap;overflow-x:auto;margin-bottom:8px;padding-bottom:4px"></div>
       <div class="card" style="padding:8px">
-        <canvas id="trcv" width="720" height="720" style="width:100%;max-width:min(100%,50vh);height:auto;display:block;margin:0 auto;border-radius:18px;background:#fff;touch-action:none;box-shadow:inset 0 0 0 2px #F0E3D4"></canvas>
+        <canvas id="trcv" width="720" height="720" style="width:100%;max-width:min(100%,36vh);height:auto;display:block;margin:0 auto;border-radius:18px;background:#fff;touch-action:none;box-shadow:inset 0 0 0 2px #F0E3D4"></canvas>
       </div>
       <div class="row mt8" style="justify-content:center;gap:8px">
         <button class="btn sm ghost" data-act="clear">امسح</button>
         <button class="btn sm" data-act="next">اللي بعده</button>
       </div>
-      <div id="trAnimal" class="card center" style="padding:10px;margin-top:8px;margin-bottom:90px;display:none"></div>
+      <div id="trAnimal" class="card center" style="padding:10px;margin-top:8px;display:none"></div>
       <div id="trPraise" class="center" style="display:none;margin-top:10px;font-size:21px;font-weight:900;color:#2BB3A3"></div>
     </div>`);
     B().screen().appendChild(el);
@@ -90,7 +90,7 @@ window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, {
       const A = (GLOBAL_LETTERS || []).find(function(x){ return x.l === key; });
       if(!A){ box.style.display = "none"; return; }
       box.style.display = "block";
-      let html = '<div style="font-size:40px">' + A.emoji + '</div><div style="font-weight:900;font-size:22px">' + A.word + '</div>';
+      let html = '<div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 6px"><span style="font-size:32px">' + A.emoji + '</span><span style="font-weight:900;font-size:20px">' + A.word + '</span></div>';
       if(A.snd) html += '<button class="btn teal sm mt8" id="trSnd">🔊 اسمع صوت ' + A.word + '</button>';
       box.innerHTML = html;
       const b = box.querySelector("#trSnd");
