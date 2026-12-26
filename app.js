@@ -224,13 +224,14 @@ const TILES = [
   {id:'wheel',    lb:'عجلة حظ',         ic:'rewards',  cls:'t-grape', go:'#/wheel'},
   {id:'gifts',    lb:'هدايا',           ic:'manners',  cls:'t-coral', go:'#/gifts'},
   {id:'rewards',  lb:'نجومي وجوائزي',   ic:'rewards',  cls:'t-sun',   go:'#/rewards'},
+  {id:'quran',    lb:'سور وأذكار',      ic:'manners',  cls:'t-grass', go:'#/quran'},
   {id:'store',    lb:'المتجر (للماما)', ic:'store',    cls:'t-sky',   go:'#/store', parent:true}
 ];
 
 const ORDER = {
-  young: ['stories','songs','colors','animals','memory','draw','shapes','numbers','fruits','body','action','find','letters','manners','coloring','puzzle','personal','wheel','gifts','rewards','store'],
-  mid:   ['stories','letters','numbers','colors','shapes','animals','memory','find','action','fruits','body','songs','coloring','draw','puzzle','manners','personal','wheel','gifts','rewards','store'],
-  old:   ['letters','numbers','puzzle','find','memory','action','manners','body','fruits','stories','coloring','draw','shapes','colors','animals','songs','personal','wheel','gifts','rewards','store']
+  young: ['stories','songs','quran','colors','animals','memory','draw','shapes','numbers','fruits','body','action','find','letters','manners','coloring','puzzle','personal','wheel','gifts','rewards','store'],
+  mid:   ['stories','letters','numbers','quran','colors','shapes','animals','memory','find','action','fruits','body','songs','coloring','draw','puzzle','manners','personal','wheel','gifts','rewards','store'],
+  old:   ['letters','numbers','quran','puzzle','find','memory','action','manners','body','fruits','stories','coloring','draw','shapes','colors','animals','songs','personal','wheel','gifts','rewards','store']
 };
 function tilesForAge(age){
   const order = age<=3 ? ORDER.young : (age>=6 ? ORDER.old : ORDER.mid);
