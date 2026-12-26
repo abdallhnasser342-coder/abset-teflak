@@ -1,4 +1,4 @@
-/* المتجر والمحفظة والدفع والتحكم — بُلبُل */
+/* المتجر والمحفظة والدفع والتحكم — ابسط طفلك */
 (function(){
 'use strict';
 
@@ -6,7 +6,7 @@ const C = {
   currency: 'ج.م',
   free: ['story:cat-star','story:salma-lemon','story:elephant-sneeze','game:memory','game:count','game:find'],
   items: [
-    {id:'story:bulbul-song', kind:'story', title:'بُلبُل وأغنية الصبح', emoji:'🐦', price:50},
+    {id:'story:bulbul-song', kind:'story', title:'كوكو وأغنية الصبح', emoji:'🐦', price:50},
     {id:'story:bear-shadow', kind:'story', title:'الدبدوب اللي خاف من الظل', emoji:'🐻', price:50},
     {id:'story:habiba-sea',  kind:'story', title:'حبيبة والبحر', emoji:'🌊', price:50},
     {id:'story:duck-lost',   kind:'story', title:'البطة اللي غلطت الطريق', emoji:'🦆', price:50},
@@ -14,7 +14,7 @@ const C = {
     {id:'story:moon-night',  kind:'story', title:'القمر بيقول تصبح على خير', emoji:'🌙', price:50}
   ],
   packs: [
-    {id:'pack:stories', kind:'pack', title:'كل الحكايات', sub:'٦ حكايات بصوت بُلبُل', emoji:'📚', price:200,
+    {id:'pack:stories', kind:'pack', title:'كل الحكايات', sub:'٦ حكايات بصوت واضح', emoji:'📚', price:200,
      unlocks:['story:bulbul-song','story:bear-shadow','story:habiba-sea','story:duck-lost','story:nono-brush','story:moon-night']},
     {id:'pack:coloring', kind:'pack', title:'كتاب التلوين', sub:'٦ صفحات تلوين أصلية', emoji:'🖍️', price:50, unlocks:['coloring']},
     {id:'pack:games', kind:'pack', title:'باك الألعاب', sub:'حرف وصورة + ألوان وأشكال + ركّب الصورة', emoji:'🎮', price:50,
