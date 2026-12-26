@@ -103,8 +103,8 @@ window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, {
       return { x:(t.clientX - r.left) * cv.width / r.width, y:(t.clientY - r.top) * cv.height / r.height };
     };
     function paint(a,b){
-      ctx.strokeStyle = 'rgba(255,122,89,.78)';
-      ctx.lineWidth = 34;
+      ctx.strokeStyle = 'rgba(255,122,89,.60)';
+      ctx.lineWidth = 24;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       ctx.beginPath();
