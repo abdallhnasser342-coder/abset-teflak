@@ -1,4 +1,4 @@
-const CACHE = 'abset-v7';
+const CACHE = 'abset-v8';
 const ASSETS = [
   './',
   './index.html',
@@ -18,6 +18,7 @@ const ASSETS = [
   './covers.js',
   './tracing.js',
   './quran.js',
+  './quiz.js',
   './tile-quran.webp',
   './cat-star.webp',
   './salma-lemon.webp',
