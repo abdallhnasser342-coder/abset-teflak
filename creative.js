@@ -398,7 +398,7 @@ R.coloring = function(){
   B().setTitle('كتب التلوين', true);
   const el = hh(`<div>
     <div class="hint" style="margin:0 0 12px">اختار كتاب، وبعدين لوّن بإيدك.</div>
-    ${BOOKS.map(b=>`<div class="card mt14">
+    ${BOOKS.map(b=>`<div class="card mt14" data-book="${b.id}">
       <div style="font-weight:900;font-size:19px">${b.emoji} ${esc(b.title)}</div>
       <div class="grid2 mt8">
         ${b.pages.map(pid=>{
