@@ -132,7 +132,7 @@ R.songs = function(){
     if (gmap){
       if (box._au && !box._au.paused){ box._au.pause(); b.textContent='🔊'; return; }
       if (!box._au){
-        box._au = new Audio('audio/song-'+s.id+'.mp3');
+        box._au = new Audio('song-'+s.id+'.mp3');
         window.__lastAudio = box._au;
         box._au.preload = 'auto';
         box._au.addEventListener('timeupdate', ()=>{
