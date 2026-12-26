@@ -43,6 +43,27 @@ window.COVERS = {
   'yasmin-butterfly': 'yasmin-butterfly.webp',
   'book-animals': 'book-animals.webp',
   'book-things': 'book-things.webp',
-  'book-sky': 'book-sky.webp'
+  'book-sky': 'book-sky.webp',
+  'tile-stories': 'tile-stories.webp',
+  'tile-letters': 'tile-letters.webp',
+  'tile-numbers': 'tile-numbers.webp',
+  'tile-colors': 'tile-colors.webp',
+  'tile-shapes': 'tile-shapes.webp',
+  'tile-animals': 'tile-animals.webp',
+  'tile-fruits': 'tile-fruits.webp',
+  'tile-body': 'tile-body.webp',
+  'tile-memory': 'tile-memory.webp',
+  'tile-find': 'tile-find.webp',
+  'tile-puzzle': 'tile-puzzle.webp',
+  'tile-action': 'tile-action.webp',
+  'tile-songs': 'tile-songs.webp',
+  'tile-personal': 'tile-personal.webp',
+  'tile-coloring': 'tile-coloring.webp',
+  'tile-draw': 'tile-draw.webp',
+  'tile-manners': 'tile-manners.webp',
+  'tile-wheel': 'tile-wheel.webp',
+  'tile-gifts': 'tile-gifts.webp',
+  'tile-rewards': 'tile-rewards.webp',
+  'tile-store': 'tile-store.webp'
 };
-(function(){var C=window.COVERS||{};function ins(c,s){var w=document.createElement('div');w.className='sa';w.style.cssText='width:100%;aspect-ratio:3/2;border-radius:18px;overflow:hidden;margin-bottom:10px';var im=document.createElement('img');im.src=s;im.alt='';im.style.cssText='width:100%;height:100%;object-fit:cover;display:block';w.appendChild(im);c.insertBefore(w,c.firstChild)}function p(sel,at){var cs=document.querySelectorAll(sel);for(var i=0;i<cs.length;i++){var c=cs[i],s=C[c.getAttribute(at)];if(s&&!c.querySelector('.sa'))ins(c,s)}}function d(){p('.card[data-song]','data-song');var B=(window.CREATIVE&&window.CREATIVE.BOOKS)||[],cs=document.querySelectorAll('.card');for(var i=0;i<cs.length;i++){var c=cs[i];if(c.querySelector('.sa'))continue;for(var j=0;j<B.length;j++){if(c.textContent.indexOf(B[j].title)>-1){var s=C['book-'+B[j].id];if(s)ins(c,s);break}}}}d();setInterval(d,700);window.addEventListener('hashchange',function(){setTimeout(d,80)});})();
+(function(){var C=window.COVERS||{};function ins(c,s){var w=document.createElement('div');w.className='sa';w.style.cssText='width:100%;aspect-ratio:3/2;border-radius:18px;overflow:hidden;margin-bottom:10px';var im=document.createElement('img');im.src=s;im.alt='';im.style.cssText='width:100%;height:100%;object-fit:cover;display:block';w.appendChild(im);c.insertBefore(w,c.firstChild)}function p(sel,at){var cs=document.querySelectorAll(sel);for(var i=0;i<cs.length;i++){var c=cs[i],s=C[c.getAttribute(at)];if(s&&!c.querySelector('.sa'))ins(c,s)}}function tl(){var cs=document.querySelectorAll('.tile[data-test^="tile-"]');for(var i=0;i<cs.length;i++){var c=cs[i],s=C['tile-'+c.getAttribute('data-test').slice(5)];if(!s||c.querySelector('.ti'))continue;var ic=c.querySelector('.tile-ic');var im=document.createElement('img');im.className='ti';im.src=s;im.alt='';im.style.cssText='width:58px;height:58px;object-fit:contain;display:block;border-radius:14px';if(ic){ic.style.display='none';ic.parentNode.insertBefore(im,ic)}else{c.insertBefore(im,c.firstChild)}}}function d(){p('.card[data-song]','data-song');tl();var B=(window.CREATIVE&&window.CREATIVE.BOOKS)||[],cs=document.querySelectorAll('.card');for(var i=0;i<cs.length;i++){var c=cs[i];if(c.querySelector('.sa'))continue;for(var j=0;j<B.length;j++){if(c.textContent.indexOf(B[j].title)>-1){var s=C['book-'+B[j].id];if(s)ins(c,s);break}}}}d();setInterval(d,700);window.addEventListener('hashchange',function(){setTimeout(d,80)});})();
