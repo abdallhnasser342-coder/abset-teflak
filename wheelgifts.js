@@ -69,9 +69,9 @@ R.wheel = function(){
     const svg = el.querySelector('#wheelSvg');
     const target = 360*5 + (360 - (idx*45 + 22.5));
     svg.style.transform = 'rotate('+target+'deg)';
-    B().SFX().tap();
+    B().SFX.tap();
     setTimeout(()=>{
-      B().SFX().win(); B().confetti();
+      B().SFX.win(); B().confetti();
       let label = prize.label;
       if (prize.kind==='star') B().addStar(prize.n);
       if (prize.kind==='sticker'){
@@ -130,7 +130,7 @@ R.gifts = function(){
   if (og) og.addEventListener('click', ()=>{
     const box = el.querySelector('#giftBox');
     box.style.transition='transform .45s'; box.style.transform='scale(1.25) rotate(8deg)';
-    B().SFX().ok(); B().confetti();
+    B().SFX.ok(); B().confetti();
     const gift = Math.random()<.5 ? '⭐' : (STICKER_POOL.find(x=>!S().stickers.includes(x)) || '⭐');
     if (gift!=='⭐') S().stickers.push(gift); else B().addStar(1);
     const s2=S(); s2.dailyGift={date:today,gift}; save();
