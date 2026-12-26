@@ -1,5 +1,34 @@
 window.ANIMAL_CREDITS = [
  {
+  "key": "wolf",
+  "animal": "ذئب",
+  "license": "Public domain (US Fish & Wildlife Service)",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/8/87/Wolf_howls.ogg",
+  "title": "File:Wolf howls.ogg"
+ },
+ {
+  "key": "peacock",
+  "animal": "طاووس",
+  "license": "Public domain",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Indian_Peafowl.ogg",
+  "title": "File:Indian Peafowl.ogg"
+ },
+ {
+  "key": "goose",
+  "animal": "وزة",
+  "license": "CC0",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Red-breasted_Goose_call_%28Branta_ruficollis%29.ogg",
+  "title": "File:Red-breasted Goose call (Branta ruficollis).ogg"
+ },
+ {
+  "key": "rooster",
+  "animal": "ديك",
+  "license": "Public domain",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Small_rooster_crowing.ogg",
+  "title": "File:Small rooster crowing.ogg"
+ },
+
+ {
   "key": "cow",
   "animal": "بقرة",
   "license": "Public domain",
