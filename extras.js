@@ -115,7 +115,7 @@ function norm(s){ return String(s||'').replace(/[\u064B-\u0652]/g,'').replace(/[
 
 function libraryItems(){
   const out = [];
-  (window.STORIES||[]).forEach(s=>out.push({type:'story', title:s.title, emoji:s.emoji||'📖', route:'#/story/'+s.id, ages:[2,7], key:'story:'+s.id, cover:()=>window.ART.scene(s.pages[0].s)}));
+  (window.STORIES||[]).forEach(s=>out.push({type:'story', title:s.title, emoji:s.emoji||'📖', route:'#/story/'+s.id, ages:[2,7], key:'story:'+s.id, cover:()=>{ const c=window.COVERS&&window.COVERS[s.id]; return c?`<img src="${c}" alt="" style="width:100%;height:100%;object-fit:cover">`:window.ART.scene(s.pages[0].s); }}));
   ((window.CREATIVE&&window.CREATIVE.PAGES)||[]).forEach(p=>out.push({type:'coloring', title:p.title, emoji:'🖍️', route:'#/coloring/'+p.id, ages:[2,6], key:'coloring', cover:()=>p.svg}));
   const games = [
     ['memory','لعبة الذاكرة','🃏'],['count','نعدّ مع بعض','🔢'],['find','ابحث عن المختلف','🔍'],
@@ -123,10 +123,10 @@ function libraryItems(){
     ['pattern','كمّل السلسلة','➡️'],['letter','حرف وصورة','🔤'],['sort','ألوان وأشكال','🎨'],['puzzle','ركّب الصورة','🧩']
   ];
   games.forEach(([id,title,emoji])=>{
-    const item = ['letter','sort','puzzle'].includes(id) ? 'pack:games' : null;
+    const item = id==='memory' ? null : 'game:'+id;
     out.push({type:'game', title, emoji, route:'#/game/'+id, ages:[3,7], key:item, cover:null});
   });
-  ((window.SONGS)||[]).forEach(s=>out.push({type:'song', title:s.title, emoji:s.emoji||'🎵', route:'#/songs', ages:[2,6], key:'pack:songs', cover:null}));
+  ((window.SONGS)||[]).forEach(s=>out.push({type:'song', title:s.title, emoji:s.emoji||'🎵', route:'#/songs', ages:[2,6], key:'song:'+s.id, cover:null}));
   [['#/letters','الحروف العربية','🔤'],['#/numbers','الأرقام','🔢'],['#/colors','الألوان','🎨'],['#/shapes','الأشكال','⭐'],
    ['#/animals','الحيوانات','🐾'],['#/fruits','فواكه وخضار','🍎'],['#/body','جسم الإنسان','✋'],['#/manners','آداب وسلوك','💛']]
    .forEach(([route,title,emoji])=>out.push({type:'learn', title, emoji, route, ages:[2,7], key:null, cover:null}));
