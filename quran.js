@@ -140,14 +140,13 @@ window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, {
         <div id="qBasmala" class="center" style="font-family:Amiri,'Noto Naskh Arabic',serif;font-size:19px;color:#8B7BD8;margin-bottom:8px">${n==='1'?'':'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ'}</div>
         <div id="qText" style="font-family:Amiri,'Noto Naskh Arabic',serif;font-size:26px;line-height:2.15;text-align:right;direction:rtl"></div>
       </div>
-      <div class="row mt8" style="justify-content:center;gap:8px;flex-wrap:wrap">
-        <button class="btn sm" data-act="mem">وضع الحفظ</button>
-        <button class="btn sm ghost" data-act="more">خبّي أكتر</button>
-        <button class="btn sm ghost" data-act="show">وريّني كله</button>
+      <div class="row mt8" style="justify-content:center;gap:6px;flex-wrap:nowrap">
+        <button class="btn sm" data-act="mem" style="font-size:14px;padding:10px 10px">وضع الحفظ</button>
+        <button class="btn sm ghost" data-act="more" style="font-size:14px;padding:10px 10px">خبّي أكتر</button>
+        <button class="btn sm ghost" data-act="show" style="font-size:14px;padding:10px 10px">وريّني كله</button>
       </div>
       <div id="qPraise" class="center" style="display:none;margin-top:10px;font-size:21px;font-weight:900;color:#2BB3A3"></div>
       <button class="btn wide mt12" data-act="done" style="background:#2BB3A3;box-shadow:0 5px 0 #1E9385">خلصت السورة ✓</button>
-      <div class="note center mt12">دوس على أي كلمة مستخبية عشان تظهر.</div>
     </div>`);
     B().screen().appendChild(el);
     const box = el.querySelector('#qText');
@@ -166,7 +165,7 @@ window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, {
           if(hide && revealed[id]) return `<span style="color:#8B7BD8">${esc(word)}</span>`;
           return `<span>${esc(word)}</span>`;
         }).join(' ');
-        return `${w} <span style="font-size:15px;color:#C9AE8B">﴿${ar(ai+1)}﴾</span>`;
+        return `<div style="display:block;margin:0 0 12px">${w} <span style="font-size:15px;color:#C9AE8B;white-space:nowrap">﴿${ar(ai+1)}﴾</span></div>`;
       }).join(' ');
     }
     draw();
