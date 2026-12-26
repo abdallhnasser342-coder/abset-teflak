@@ -92,8 +92,6 @@ function audioHelpSheet(){
 function notifyNoVoice(reason){
   if (_voiceWarned) return;
   _voiceWarned = true;
-  toast('الصوت مش شغال على الجهاز ده — دوس على «إزاي أشغّل الصوت؟»', 4200);
-  setTimeout(()=>{ try{ audioHelpSheet(); }catch(e){} }, 600);
 }
 function speak(text, opts={}){
   if (!S.settings.sound && !opts.force) return false;
@@ -368,7 +366,7 @@ routes.story = function(id){
     $('#rArt',wrap).innerHTML = ART.scene(p.s);
     $('#rText',wrap).textContent = p.t;
     $('#rDots',wrap).innerHTML = st.pages.map((_,i)=>`<i class="${i===page?'on':''}"></i>`).join('');
-    if (say) speak(p.t);
+    if (say && !(window.AUDIO_MAP && window.AUDIO_MAP.stories && window.AUDIO_MAP.stories[st.id])) speak(p.t);
     if (page === st.pages.length-1){
       if (!S.stories.includes(st.id)) S.stories.push(st.id);
       if (!S._awarded['s:'+st.id]){ S._awarded['s:'+st.id]=true; addStar(1); }
