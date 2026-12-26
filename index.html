@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بُلبُل — ألعاب وحكايات للأطفال</title>
+<meta name="description" content="بُلبُل: ألعاب وحكايات وأنشطة تعليمية للأطفال من ٢ إلى ٧ سنين، بالعربي المصري.">
+<meta name="theme-color" content="#FFF6EA">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="بُلبُل">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar" class="topbar" hidden>
+    <button id="backBtn" class="icon-btn" aria-label="رجوع" hidden>→</button>
+    <div id="topTitle" class="top-title"></div>
+    <button id="soundBtn" class="icon-btn" aria-label="الصوت">🔊</button>
+  </header>
+
+  <main id="screen" class="screen" aria-live="polite"></main>
+
+  <nav id="bottombar" class="bottombar">
+    <button class="tab" data-go="home"><span class="tab-ic">🏠</span><span class="tab-lb">البيت</span></button>
+    <button class="tab" data-go="rewards"><span class="tab-ic">⭐</span><span class="tab-lb">نجومي</span></button>
+    <button class="tab" data-go="gate"><span class="tab-ic">🔒</span><span class="tab-lb">للماما</span></button>
+  </nav>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<div id="confetti" class="confetti" aria-hidden="true"></div>
+
+<script src="data.js"></script>
+<script src="art.js"></script>
+<script src="games.js"></script>
+<script src="commerce.js"></script>
+<script src="content.js"></script>
+<script src="creative.js"></script>
+<script src="personal.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
