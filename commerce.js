@@ -14,21 +14,21 @@ const C = {
     {id:'story:moon-night',  kind:'story', title:'القمر بيقول تصبح على خير', emoji:'🌙', price:50}
   ],
   packs: [
-    {id:'pack:stories', kind:'pack', title:'كل الحكايات', sub:'٦ حكايات بصوت بُلبُل', emoji:'📚', price:150,
+    {id:'pack:stories', kind:'pack', title:'كل الحكايات', sub:'٦ حكايات بصوت بُلبُل', emoji:'📚', price:200,
      unlocks:['story:bulbul-song','story:bear-shadow','story:habiba-sea','story:duck-lost','story:nono-brush','story:moon-night']},
     {id:'pack:coloring', kind:'pack', title:'كتاب التلوين', sub:'٦ صفحات تلوين أصلية', emoji:'🖍️', price:50, unlocks:['coloring']},
-    {id:'pack:games', kind:'pack', title:'باك الألعاب', sub:'حرف وصورة + ألوان وأشكال + ركّب الصورة', emoji:'🎮', price:100,
+    {id:'pack:games', kind:'pack', title:'باك الألعاب', sub:'حرف وصورة + ألوان وأشكال + ركّب الصورة', emoji:'🎮', price:50,
      unlocks:['game:letter','game:sort','game:puzzle']},
-    {id:'pack:personal', kind:'pack', title:'حكاية باسم طفلك', sub:'٣ حكايات باسم الطفل', emoji:'✨', price:150, unlocks:['personal']}
+    {id:'pack:personal', kind:'pack', title:'حكاية باسم طفلك', sub:'٣ حكايات باسم الطفل', emoji:'✨', price:200, unlocks:['personal']}
   ],
-  allAccess: {id:'all:access', kind:'all', title:'كل حاجة مفتوحة', sub:'كل الألعاب والحكايات والتلوين، شهر كامل', emoji:'👑', price:200},
+  allAccess: {id:'all:access', kind:'all', title:'كل حاجة مفتوحة', sub:'كل الألعاب والحكايات والتلوين، شهر كامل', emoji:'👑', price:500},
   creditPacks: [
-    {id:'cr:200', price:200, credits:200, bonus:0},
-    {id:'cr:400', price:400, credits:400, bonus:40},
-    {id:'cr:800', price:800, credits:800, bonus:120}
+    {id:'cr:250', price:250, credits:250, bonus:0},
+    {id:'cr:500', price:500, credits:500, bonus:50},
+    {id:'cr:1000', price:1000, credits:1000, bonus:150}
   ],
   pay: { vodafone:'01208485732', instapay:'', fawry:'', name:'عبدالله ناصر' },
-  enabled: false
+  enabled: true
 };
 
 window.CATALOG = C;
@@ -122,10 +122,6 @@ R.store = function(){
   B().setTitle('المتجر', true);
   const paid = C.items.filter(i=>!C.free.includes(i.id));
   const el = hh(`<div>
-    ${!C.enabled ? `<div class="card center" style="background:#FFF9E8">
-      <div style="font-weight:900">وضع المعاينة</div>
-      <div class="note">الأسعار ظاهرة وكل حاجة مفتوحة للتجربة. مفيش أي فلوس بتتحرك لحد ما الدفع يتفعّل.</div>
-    </div>` : ''}
     <h2 class="sec">باقات كاملة</h2>
     <div class="grid2">
       ${C.packs.map(p=>`
@@ -196,7 +192,6 @@ R.buy = function(id){
       <div style="font-weight:900;margin-bottom:6px">تحويل على المحفظة</div>
       <button class="btn teal wide" data-act="pay-transfer" data-test="pay-transfer">حوّل ${arNum(price)} ${C.currency} وأدخل رقم العملية</button>
     </div>
-    ${!C.enabled ? `<div class="note mt14">⚠️ وضع معاينة: الشاشة دي للعرض بس، ومفيش أي خصم أو تحويل حقيقي.</div>` : ''}
     <button class="btn ghost wide mt14" data-go="#/store">رجوع</button>
   </div>`);
   B().screen().appendChild(el);
@@ -249,14 +244,13 @@ R.pay = function(id){
         <span class="lbl">🟠 فوري</span>
         <span class="val">${pay.fawry ? esc(pay.fawry) : 'لسه مش متحدد'}</span>
       </div>
-      <div class="note mt8">حوّل المبلغ بالظبط، وبعدها اكتب رقم العملية تحت. الطلب هيفضل «مستني تأكيد» لحد ما يتراجع.</div>
+      <div class="note mt8">حوّل المبلغ بالظبط، وبعدها اكتب رقم العملية. الحاجة بتتفتح على طول، والتحويل بيتراجع بعد كده.</div>
     </div>
 
     <div class="card mt14">
       <div style="font-weight:900;margin-bottom:6px">رقم العملية / المرجع</div>
       <input class="input" id="txref" placeholder="مثال: 77884422" inputmode="text">
       <button class="btn wide" data-act="submit" data-test="submit-payment">أرسل الطلب</button>
-      ${!C.enabled ? `<div class="note mt8">⚠️ وضع معاينة — الطلب مش هيتسجل ومفيش فلوس بتتحرك.</div>` : ''}
     </div>
     <button class="btn ghost wide mt14" data-go="#/buy/${id}">رجوع</button>
   </div>`);
@@ -274,14 +268,12 @@ R.pay = function(id){
     if (!S().account){ toast('سجّل دخول الأول عشان نربط الطلب بحسابك'); return go('#/account'); }
     if (!C.enabled || !B().CONFIG.SUPABASE_URL){ toast('وضع معاينة — الطلب اتعرض بس مش اتسجل'); return; }
     try {
-      await api('/rest/v1/kids_purchases', { method:'POST', body: JSON.stringify({
-        user_id: S().account.id, email: S().account.email, item_id: id,
-        kind: cp ? 'credits' : (id===C.allAccess.id ? 'all' : 'item'),
-        amount: price, credits: cp ? creditPackCredits(id)+creditPackBonus(id) : 0,
-        method: 'vodafone', ref: tx, status: 'pending'
+      await api('/rest/v1/rpc/kids_buy_instant', { method:'POST', body: JSON.stringify({
+        p_item: id, p_ref: tx, p_method: 'vodafone'
       })});
-      toast('طلبك اتبعت ✅ مستني تأكيد التحويل');
-      go('#/store');
+      await refreshAccount();
+      toast('اتفتحت ✅');
+      go(cp ? '#/wallet' : '#/store');
     } catch(e){ toast(e.message); }
   });
 };
@@ -304,31 +296,36 @@ R.wallet = function(){
   </div>`));
 };
 
+function itemTitle(id){
+  const all = [...C.items, ...C.packs, C.allAccess];
+  const it = all.find(x=>x.id===id);
+  if (it) return (it.emoji?it.emoji+' ':'') + it.title;
+  const cp = C.creditPacks.find(x=>x.id===id);
+  if (cp) return 'محفظة ' + arNum(creditPackCredits(cp.id)) + ' كريدت';
+  return id;
+}
+function statusLabel(st){
+  return ({ pending:'مستني موافقة', auto:'اتفتح تلقائي — للمراجعة', approved:'متفق عليها', rejected:'مرفوضة', revoked:'اتقفلت' })[st] || st;
+}
+async function loadOrders(){
+  try {
+    const rows = await api('/rest/v1/kids_purchases?select=id,email,item_id,kind,amount,credits,ref,status,created_at,note&order=created_at.desc&limit=50');
+    return Array.isArray(rows) ? rows : [];
+  } catch(e){ return []; }
+}
+
 R.admin = function(){
   const s = S();
   B().setTitle('لوحة التحكم', true);
   const demo = !B().CONFIG.SUPABASE_URL || !s.account;
-  const pend = demo ? [
-    {id:'d1', email:'mama@example.com', item_id:'pack:stories', amount:150, ref:'778844221'},
-    {id:'d2', email:'nour@example.com', item_id:'cr:400', amount:400, ref:'991122334'}
-  ] : (s.pending || []);
   const el = hh(`<div>
-    ${demo ? `<div class="card center" style="background:#FFF9E8">
-      <div style="font-weight:900">عرض تجريبي</div>
-      <div class="note">الطلبات اللي تحت دي أمثلة للشكل بس. لما تسجل دخول بحسابك وتفعّل Supabase، الطلبات الحقيقية هتظهر هنا.</div>
-    </div>` : ''}
-    <h2 class="sec">طلبات مستنية التأكيد</h2>
-    <div class="card" style="padding:8px 14px" data-test="pending-list">
-      ${pend.length ? pend.map(p=>`<div class="p-row">
-        <span>
-          <span class="lbl" style="display:block">${esc(p.email||'')}</span>
-          <span class="note">${esc(p.item_id)} · ${arNum(p.amount)} ${C.currency} · ${esc(p.ref||'')}</span>
-        </span>
-        <span class="row">
-          <button class="btn sm" data-approve="${p.id}">موافقة</button>
-          <button class="btn sm ghost" data-reject="${p.id}">رفض</button>
-        </span>
-      </div>`).join('') : `<div class="note" style="padding:12px 0">مفيش طلبات دلوقتي.</div>`}
+    <div class="card" style="background:#FFF9E8">
+      <div style="font-weight:900">⚠️ الفتح تلقائي</div>
+      <div class="note">الحاجة بتتفتح على طول بمجرد ما الأم تكتب رقم العملية. مفيش حاجة بتتأكد إن التحويل وصل فعلاً لحد ما يتوصل بوابة دفع — راجع القايمة واقفل أي حاجة مش وصل فلوسها.</div>
+    </div>
+    <h2 class="sec">الطلبات</h2>
+    <div class="card" style="padding:8px 14px" data-test="pending-list" id="ordersBox">
+      <div class="note" style="padding:12px 0">بنجيب الطلبات…</div>
     </div>
 
     <h2 class="sec">الأسعار</h2>
@@ -370,17 +367,46 @@ R.admin = function(){
   </div>`);
   B().screen().appendChild(el);
 
-  el.querySelectorAll('[data-approve]').forEach(b=>b.addEventListener('click', async ()=>{
-    if (demo){ toast('ده عرض تجريبي — مفيش تأكيد حقيقي'); return; }
-    try { await api('/rest/v1/rpc/kids_approve', { method:'POST', body: JSON.stringify({ p_id: b.dataset.approve }) });
-      toast('اتأكد ✅'); await refreshAccount(); R.admin(); }
-    catch(e){ toast(e.message); }
-  }));
-  el.querySelectorAll('[data-reject]').forEach(b=>b.addEventListener('click', async ()=>{
-    if (demo){ toast('ده عرض تجريبي'); return; }
-    try { await api('/rest/v1/rpc/kids_reject', { method:'POST', body: JSON.stringify({ p_id: b.dataset.reject }) });
-      toast('اترفض'); R.admin(); } catch(e){ toast(e.message); }
-  }));
+  const box = el.querySelector('#ordersBox');
+  function paintOrders(rows){
+    if (!rows.length){ box.innerHTML = `<div class="note" style="padding:12px 0">مفيش طلبات لسه.</div>`; return; }
+    box.innerHTML = rows.map(p=>{
+      const when = (()=>{ try { return new Date(p.created_at).toLocaleString('ar-EG',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}); } catch(e){ return ''; } })();
+      const canRevoke = p.status==='auto' || p.status==='approved';
+      const canDecide = p.status==='pending';
+      return `<div class="p-row" style="align-items:flex-start">
+        <span style="flex:1">
+          <span class="lbl" style="display:block">${esc(p.email||'')}</span>
+          <span class="note" style="display:block">${esc(itemTitle(p.item_id))} · ${arNum(p.amount)} ${C.currency} · ${esc(p.ref||'')}</span>
+          <span class="note" style="display:block">${when} · ${esc(statusLabel(p.status))}</span>
+        </span>
+        <span class="row" style="flex-wrap:wrap;gap:6px">
+          ${canDecide?`<button class="btn sm" data-approve="${p.id}">موافقة</button><button class="btn sm ghost" data-reject="${p.id}">رفض</button>`:''}
+          ${canRevoke?`<button class="btn sm ghost" data-revoke="${p.id}">إلغاء الفتح</button>`:''}
+        </span>
+      </div>`;
+    }).join('');
+    box.querySelectorAll('[data-approve]').forEach(b=>b.addEventListener('click', async ()=>{
+      try { await api('/rest/v1/rpc/kids_approve', { method:'POST', body: JSON.stringify({ p_id: b.dataset.approve }) });
+        toast('اتأكد ✅'); paintOrders(await loadOrders()); } catch(e){ toast(e.message); }
+    }));
+    box.querySelectorAll('[data-reject]').forEach(b=>b.addEventListener('click', async ()=>{
+      try { await api('/rest/v1/rpc/kids_reject', { method:'POST', body: JSON.stringify({ p_id: b.dataset.reject }) });
+        toast('اترفض'); paintOrders(await loadOrders()); } catch(e){ toast(e.message); }
+    }));
+    box.querySelectorAll('[data-revoke]').forEach(b=>b.addEventListener('click', async ()=>{
+      try { await api('/rest/v1/rpc/kids_revoke', { method:'POST', body: JSON.stringify({ p_id: b.dataset.revoke, p_reason:'اتقفلت من لوحة التحكم — التحويل مش وصل' }) });
+        toast('اتقفلت ورجعت زي ما كانت'); await refreshAccount(); paintOrders(await loadOrders()); } catch(e){ toast(e.message); }
+    }));
+  }
+  if (demo){
+    paintOrders([
+      {id:'d1', email:'mama@example.com', item_id:'pack:stories', amount:200, ref:'778844221', status:'auto', created_at:new Date().toISOString()},
+      {id:'d2', email:'nour@example.com', item_id:'cr:500', amount:500, ref:'991122334', status:'pending', created_at:new Date().toISOString()}
+    ]);
+  } else {
+    loadOrders().then(paintOrders);
+  }
 
   el.querySelector('[data-act="save-cfg"]').addEventListener('click', async ()=>{
     const s2 = S();
