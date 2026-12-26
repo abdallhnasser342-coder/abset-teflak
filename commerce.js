@@ -138,7 +138,7 @@ R.store = function(){
       ${paid.map(i=>`<div class="p-row">
         <span class="lbl">${i.emoji} ${esc(i.title)}</span>
         <span class="row">
-          <span class="val">${priceLabel(i.id)}</span>
+          <span class="val" style="white-space:nowrap">${priceLabel(i.id)}</span>
           <button class="btn sm" data-buy="${i.id}">${hasAccess(i.id)&&C.enabled?'مفتوحة':'اشترى'}</button>
         </span>
       </div>`).join('')}
@@ -191,11 +191,22 @@ R.buy = function(id){
     </div>`:''}
     <div class="card mt14">
       <div style="font-weight:900;margin-bottom:6px">تحويل على المحفظة</div>
-      <button class="btn teal wide" data-act="pay-transfer" data-test="pay-transfer">حوّل ${arNum(price)} ${C.currency} وأدخل رقم العملية</button>
+      <div class="p-row">
+        <span class="lbl">🔴 فودافون كاش</span>
+        <span class="row">
+          <span class="val" style="font-size:17px;font-weight:900;color:var(--ink)" data-test="vodafone-inline">${esc((S().payCfg&&S().payCfg.vodafone)||C.pay.vodafone||'')}</span>
+          <button class="btn sm ghost" data-copy="${esc((S().payCfg&&S().payCfg.vodafone)||C.pay.vodafone||'')}" data-test="copy-inline">نسخ</button>
+        </span>
+      </div>
+      <button class="btn teal wide mt8" data-act="pay-transfer" data-test="pay-transfer">حوّل ${arNum(price)} ${C.currency} وأدخل رقم العملية</button>
     </div>
     <button class="btn ghost wide mt14" data-go="#/store">رجوع</button>
   </div>`);
   B().screen().appendChild(el);
+  el.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click', async ()=>{
+    const v=b.dataset.copy; if(!v) return;
+    try{ await navigator.clipboard.writeText(v); toast('اتنسخ: '+v); }catch(e){ toast(v); }
+  }));
 
   const t = el.querySelector('[data-act="pay-transfer"]');
   if (t) t.addEventListener('click', ()=>go('#/pay/'+id));
