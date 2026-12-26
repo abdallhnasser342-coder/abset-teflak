@@ -223,7 +223,7 @@ window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, {
           <div style="font-family:Amiri,'Noto Naskh Arabic',serif;font-size:23px;line-height:2;text-align:right;direction:rtl">${esc(it.t)}</div>
           <div class="row mt8" style="justify-content:space-between;align-items:center">
             <span style="font-size:13px;color:#8A7B6B">${ok?'خلصته ✓':'فاضل '+ar(left)+' من '+ar(it.n)}</span>
-            <button class="btn sm" data-c="${i}" style="min-width:64px;${ok?'background:#2BB3A3;box-shadow:0 5px 0 #1E9385':''}">${ok?'✓':ar(left)}</button>
+            <button class="btn sm" data-c="${i}" style="width:58px;height:58px;min-width:0;padding:0;border-radius:50%;font-size:19px;flex:0 0 58px;${ok?'background:#2BB3A3;box-shadow:0 5px 0 #1E9385':''}">${ok?'✓':ar(left)}</button>
           </div>
         </div>`;
       }).join('')}
