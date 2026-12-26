@@ -525,7 +525,7 @@ routes.animals = function(){
         <span class="g-ic">${a.emoji}</span><span class="g-ti">${esc(a.name)}</span>
         <span class="g-sub">🔊 اسمع صوته</span></button>`).join('')}
     </div><div class="hint">دوس على الحيوان تسمع صوته الحقيقي.</div></div>`);
-  screen().appendChild(_aw); gateSection(_aw, 'pack:learn', 'animals');
+  screen().appendChild(_aw);
   $$('[data-animal]').forEach(b=>b.addEventListener('click',()=>{
     SFX.tap(); const n=b.dataset.animal; playAnimal(n);
     b.classList.add('ok'); setTimeout(()=>b.classList.remove('ok'),400);
