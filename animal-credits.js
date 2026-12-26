@@ -54,5 +54,19 @@ window.ANIMAL_CREDITS = [
   "license": "CC0",
   "source": "https://upload.wikimedia.org/wikipedia/commons/4/40/Elephant_voice_-_trumpeting.ogg",
   "title": "File:Elephant voice - trumpeting.ogg"
- }
+ },
+ {
+  "key": "duck",
+  "animal": "بطة",
+  "license": "Public domain",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Ducks_landing_in_water.ogg",
+  "title": "File:Ducks landing in water.ogg"
+ },
+ {
+  "key": "frog",
+  "animal": "ضفدع",
+  "license": "Public domain",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Grasfrosch_Paarungsrufe.OGG",
+  "title": "File:Grasfrosch Paarungsrufe.OGG"
+ },
 ];
