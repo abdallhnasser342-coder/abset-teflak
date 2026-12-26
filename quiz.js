@@ -190,7 +190,7 @@ window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, {
       prog.textContent = 'خلصت!';
       prompt.textContent = 'نتيجتك';
       stage.innerHTML = `<div class="center" style="font-size:22px;font-weight:900;line-height:1.8">عرفت <span style="color:#2BB3A3">${ar(correct)}</span> من ${ar(TOTAL)}<br><span style="font-size:15px;color:#8A7B6B">${correct>=4?'برافو! انت شاطر':'جرّب تاني وتطلع أحسن'}</span></div>`;
-      optsBox.innerHTML = `<button class="btn wide" data-again="1">العب تاني</button><button class="btn wide ghost mt8" data-back="1">الأسئلة التانية</button>`;
+      optsBox.innerHTML = `<button class="btn" data-again="1" style="font-size:16px;white-space:nowrap;padding:16px 10px">العب تاني</button><button class="btn ghost" data-back="1" style="font-size:16px;white-space:nowrap;padding:16px 10px">أسئلة تانية</button>`;
       showPraise(correct>=4 ? 'خدت نجمتين ⭐⭐' : 'محاولة حلوة 💛');
       optsBox.addEventListener('click',(ev)=>{
         if(ev.target.closest('[data-again]')){ B().go('#/quizplay/' + id); }
