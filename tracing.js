@@ -65,12 +65,13 @@ window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, {
       </div>
       <div class="row" id="trRow" style="gap:6px;flex-wrap:nowrap;overflow-x:auto;margin-bottom:8px;padding-bottom:4px"></div>
       <div class="card" style="padding:8px">
-        <canvas id="trcv" width="720" height="720" style="width:100%;max-width:min(100%,46vh);height:auto;display:block;margin:0 auto;border-radius:18px;background:#fff;touch-action:none;box-shadow:inset 0 0 0 2px #F0E3D4"></canvas>
+        <canvas id="trcv" width="720" height="720" style="width:100%;max-width:min(100%,50vh);height:auto;display:block;margin:0 auto;border-radius:18px;background:#fff;touch-action:none;box-shadow:inset 0 0 0 2px #F0E3D4"></canvas>
       </div>
       <div class="row mt8" style="justify-content:center;gap:8px">
         <button class="btn sm ghost" data-act="clear">امسح</button>
         <button class="btn sm" data-act="next">اللي بعده</button>
       </div>
+      <div id="trPraise" class="center" style="display:none;margin-top:10px;font-size:21px;font-weight:900;color:#2BB3A3"></div>
     </div>`);
     B().screen().appendChild(el);
     const cv = el.querySelector('#trcv'), ctx = cv.getContext('2d');
@@ -93,6 +94,7 @@ window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, {
       const k = mask.getContext('2d');
       k.clearRect(0,0,720,720); k.drawImage(nm,0,0);
       ink = 0;
+      var pr0 = document.getElementById('trPraise'); if(pr0){ pr0.style.display='none'; pr0.textContent=''; }
       SFX().tap();
     }
     const pos = (ev)=>{
@@ -121,7 +123,8 @@ window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, {
       if(pct > 0.42 && !done[mode+cur]){
         done[mode+cur] = true;
         if(SFX().ok) SFX().ok();
-        toast('برافو! كتبت ' + nameOf(cur));
+        var pr = document.getElementById('trPraise');
+        if(pr){ pr.textContent = 'برافو! كتبت ' + nameOf(cur); pr.style.display='block'; }
       }
     }
     cv.addEventListener('pointerdown', ev=>{ ev.preventDefault(); drawing=true; last=pos(ev); paint(last,null); if(cv.setPointerCapture) cv.setPointerCapture(ev.pointerId); });
@@ -136,7 +139,7 @@ window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, {
       buildRow(); guide(ctx, cur); ink = 0;
       SFX().tap();
     }));
-    el.querySelector('[data-act="clear"]').addEventListener('click', ()=>{ guide(ctx,cur); ink=0; SFX().tap(); });
+    el.querySelector('[data-act="clear"]').addEventListener('click', ()=>{ guide(ctx,cur); ink=0; var pz=document.getElementById('trPraise'); if(pz){pz.style.display='none';pz.textContent='';} SFX().tap(); });
     el.querySelector('[data-act="next"]').addEventListener('click', ()=>{
       const L = list(); const i = L.indexOf(cur);
       pick(L[(i+1) % L.length]);
