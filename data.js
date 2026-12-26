@@ -9,14 +9,14 @@ const LETTERS = [
   {l:'ح', name:'حَا', word:'حُصَان', emoji:'🐴', snd:'animal-horse.mp3'},
   {l:'خ', name:'خَا', word:'خَرُوف', emoji:'🐑', snd:'animal-sheep.mp3'},
   {l:'د', name:'دَال', word:'دُبّ', emoji:'🐻', snd:null},
-  {l:'ذ', name:'ذَال', word:'ذِئْب', emoji:'🐺', snd:null},
+  {l:'ذ', name:'ذَال', word:'ذِئْب', emoji:'🐺', snd:'animal-wolf.mp3'},
   {l:'ر', name:'رَا', word:'رُوبُوت', emoji:'🤖', snd:null},
   {l:'ز', name:'زَاي', word:'زَرَافَة', emoji:'🦒', snd:null},
   {l:'س', name:'سِين', word:'سَمَكَة', emoji:'🐟', snd:null},
   {l:'ش', name:'شِين', word:'شَمْس', emoji:'☀️', snd:null},
   {l:'ص', name:'صَاد', word:'صَقْر', emoji:'🦅', snd:null},
   {l:'ض', name:'ضَاد', word:'ضِفْدَع', emoji:'🐸', snd:'animal-frog.mp3'},
-  {l:'ط', name:'طَا', word:'طَاوُوس', emoji:'🦚', snd:null},
+  {l:'ط', name:'طَا', word:'طَاوُوس', emoji:'🦚', snd:'animal-peacock.mp3'},
   {l:'ظ', name:'ظَا', word:'ظَبْي', emoji:'🦌', snd:null},
   {l:'ع', name:'عَيْن', word:'عُصْفُور', emoji:'🐦', snd:'animal-bird.mp3'},
   {l:'غ', name:'غَيْن', word:'غُرَاب', emoji:'🐦‍⬛', snd:null},
@@ -27,7 +27,7 @@ const LETTERS = [
   {l:'م', name:'مِيم', word:'مَيْمُون', emoji:'🐒', snd:null},
   {l:'ن', name:'نُون', word:'نَحْلَة', emoji:'🐝', snd:'animal-bee.mp3'},
   {l:'ه', name:'هَا', word:'هُدْهُد', emoji:'🐤', snd:null},
-  {l:'و', name:'وَاو', word:'وَزَّة', emoji:'🦆', snd:null},
+  {l:'و', name:'وَاو', word:'وَزَّة', emoji:'🦆', snd:'animal-goose.mp3'},
   {l:'ي', name:'يَا', word:'يَمَامَة', emoji:'🕊️', snd:null}
 ];
 
