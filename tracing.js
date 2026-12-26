@@ -71,6 +71,7 @@ window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, {
         <button class="btn sm ghost" data-act="clear">امسح</button>
         <button class="btn sm" data-act="next">اللي بعده</button>
       </div>
+      <div id="trAnimal" class="card center" style="padding:10px;margin-top:8px;display:none"></div>
       <div id="trPraise" class="center" style="display:none;margin-top:10px;font-size:21px;font-weight:900;color:#2BB3A3"></div>
     </div>`);
     B().screen().appendChild(el);
@@ -79,6 +80,22 @@ window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, {
     guide(ctx, cur);
     let drawing = false, last = null, ink = 0;
 
+
+    const GLOBAL_LETTERS = (new Function("try{return typeof LETTERS !== 'undefined' ? LETTERS : null}catch(e){return null}"))();
+    function paintAnimal(){
+      const box = el.querySelector("#trAnimal");
+      if(!box) return;
+      if(mode !== "letters"){ box.style.display = "none"; return; }
+      const key = (cur === "ا") ? "أ" : cur;
+      const A = (GLOBAL_LETTERS || []).find(function(x){ return x.l === key; });
+      if(!A){ box.style.display = "none"; return; }
+      box.style.display = "block";
+      let html = '<div style="font-size:40px">' + A.emoji + '</div><div style="font-weight:900;font-size:22px">' + A.word + '</div>';
+      if(A.snd) html += '<button class="btn teal sm mt8" id="trSnd">🔊 اسمع صوت ' + A.word + '</button>';
+      box.innerHTML = html;
+      const b = box.querySelector("#trSnd");
+      if(b) b.onclick = function(){ SFX().tap(); try{ if(window.__lastAnimalAudio) window.__lastAnimalAudio.pause(); const au = new Audio(A.snd); window.__lastAnimalAudio = au; au.play().catch(function(){}); }catch(e){} };
+    }
     function buildRow(){
       const row = el.querySelector('#trRow');
       row.innerHTML = list().map(c=>`<button class="btn sm ${c===cur?'':'ghost'}" data-c="${c}" style="min-width:40px;padding:6px 8px;flex:none">${c}</button>`).join('');
@@ -95,7 +112,7 @@ window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, {
       k.clearRect(0,0,720,720); k.drawImage(nm,0,0);
       ink = 0;
       var pr0 = document.getElementById('trPraise'); if(pr0){ pr0.style.display='none'; pr0.textContent=''; }
-      SFX().tap();
+      SFX().tap(); paintAnimal();
     }
     const pos = (ev)=>{
       const r = cv.getBoundingClientRect();
@@ -144,7 +161,7 @@ window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, {
       const L = list(); const i = L.indexOf(cur);
       pick(L[(i+1) % L.length]);
     });
-    buildRow();
+    buildRow(); paintAnimal();
   }
 });
 })();
