@@ -1,4 +1,4 @@
-/* بُلبُل — التطبيق الرئيسي */
+/* ابسط طفلك — التطبيق الرئيسي */
 (function(){
 'use strict';
 
@@ -307,7 +307,7 @@ routes.stories = function(){
         </button>`;
       }).join('')}
     </div>
-    <div class="hint mt14">دوس على الحكاية، وبُلبُل هيقراها بصوته.</div>
+    <div class="hint mt14">دوس على الحكاية، وهنقراها لك بصوت واضح.</div>
   </div>`));
   setTitle('حكايات', true);
 };
@@ -530,7 +530,7 @@ routes.parent = function(){
     </div>
     <div class="p-section">
       <h3>الصوت</h3>
-      <div class="p-row"><span class="lbl">صوت بُلبُل</span>
+      <div class="p-row"><span class="lbl">صوت الحكايات</span>
         <button class="switch ${S.settings.sound?'on':''}" data-act="toggle-sound"><i></i></button></div>
       <div class="row mt8">
         <button class="btn ghost sm" data-rate="0.8">بطيء</button>
@@ -590,7 +590,7 @@ function askChild(force){
   screen().innerHTML = `
     <div class="center" style="padding-top:18px">
       <div style="width:120px;margin:0 auto">${ART.mascot()}</div>
-      <h2 style="font-size:26px;margin:12px 0 4px">أهلاً! أنا بُلبُل</h2>
+      <h2 style="font-size:26px;margin:12px 0 4px">أهلاً! أنا ابسط طفلك</h2>
       <div class="muted">${force?'نغيّر الاسم؟':'أنا هحكي لك حكايات وألعب معاك'}</div>
     </div>
     <div class="card mt14">

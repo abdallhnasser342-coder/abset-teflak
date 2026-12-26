@@ -168,12 +168,12 @@ R.personalBook = function(rest){
     toast('بنجهّز الغلاف…');
     const cv = await coverCanvas(tpl, name, gender);
     cv.toBlob(async (blob)=>{
-      const file = new File([blob], 'bulbul-cover.png', {type:'image/png'});
+      const file = new File([blob], 'abset-teflak-cover.png', {type:'image/png'});
       if (navigator.canShare && navigator.canShare({files:[file]})){
         try { await navigator.share({ files:[file], title: sub(tpl.title,name,gender), text:'حكاية من ابسط طفلك' }); return; } catch(e){}
       }
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = 'bulbul-cover.png'; a.click();
+      const a = document.createElement('a'); a.href = url; a.download = 'abset-teflak-cover.png'; a.click();
       setTimeout(()=>URL.revokeObjectURL(url), 5000);
       toast('الغلاف اتحفظ — ابعته واتساب');
     }, 'image/png');

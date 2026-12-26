@@ -176,13 +176,138 @@ const PAGES = [
     {tag:'circle', a:'cx="126" cy="278" r="12"', f:false},
     {tag:'circle', a:'cx="286" cy="278" r="12"', f:false},
     {tag:'circle', a:'cx="330" cy="230" r="10"'}
+  ])},
+  /* ---- صفحات إضافية (١٩ - ٣٠) ---- */
+  {id:'elephant', book:'animals', title:'فِيل', svg: art([
+    {tag:'ellipse', a:'cx="228" cy="238" rx="112" ry="82"'},
+    {tag:'circle', a:'cx="104" cy="196" r="72"'},
+    {tag:'ellipse', a:'cx="150" cy="188" rx="44" ry="56"'},
+    {tag:'path', a:'d="M74 250 q-22 44 -8 84 q12 34 44 32 q26 -2 24 -26 q-2 -20 -22 -20 q-16 0 -16 -18 q0 -20 16 -30 z"'},
+    {tag:'path', a:'d="M112 274 q-14 18 -4 34"', f:false},
+    {tag:'path', a:'d="M74 236 q-18 6 -30 -4"', f:false},
+    {tag:'circle', a:'cx="118" cy="176" r="9"', f:false, fill:'#3D2B24'},
+    {tag:'path', a:'d="M96 258 q22 18 44 6"', f:false},
+    {tag:'path', a:'d="M196 312 v58 h34 v-58 z"'},
+    {tag:'path', a:'d="M262 312 v58 h34 v-58 z"'},
+    {tag:'path', a:'d="M330 236 q34 -4 40 -34"', f:false},
+    {tag:'circle', a:'cx="372" cy="196" r="10"'}
+  ])},
+  {id:'turtle', book:'animals', title:'سُلحفاة', svg: art([
+    {tag:'ellipse', a:'cx="188" cy="214" rx="104" ry="72"'},
+    {tag:'ellipse', a:'cx="188" cy="214" rx="66" ry="44"', f:false},
+    {tag:'path', a:'d="M188 170 v88 M122 214 h132 M140 176 q48 40 96 0 M140 252 q48 -40 96 0"', f:false},
+    {tag:'circle', a:'cx="308" cy="252" r="34"'},
+    {tag:'circle', a:'cx="322" cy="242" r="7"', f:false, fill:'#3D2B24'},
+    {tag:'path', a:'d="M300 272 q16 10 30 0"', f:false},
+    {tag:'path', a:'d="M104 288 q-24 10 -18 34 q16 8 34 -6 z"'},
+    {tag:'path', a:'d="M264 288 q24 10 18 34 q-16 8 -34 -6 z"'},
+    {tag:'path', a:'d="M92 168 q-30 -6 -34 -32 q22 2 40 18 z"'}
+  ])},
+  {id:'bee', book:'animals', title:'نَحلَة', svg: art([
+    {tag:'ellipse', a:'cx="200" cy="236" rx="62" ry="86"'},
+    {tag:'path', a:'d="M140 214 h120 M136 246 h128 M146 278 h108"', f:false},
+    {tag:'ellipse', a:'cx="146" cy="150" rx="46" ry="28" transform="rotate(-24 146 150)"'},
+    {tag:'ellipse', a:'cx="254" cy="150" rx="46" ry="28" transform="rotate(24 254 150)"'},
+    {tag:'circle', a:'cx="200" cy="146" r="46"'},
+    {tag:'circle', a:'cx="184" cy="140" r="9"', f:false, fill:'#3D2B24'},
+    {tag:'circle', a:'cx="216" cy="140" r="9"', f:false, fill:'#3D2B24'},
+    {tag:'path', a:'d="M200 168 q-14 12 -26 2 M200 168 q14 12 26 2"', f:false},
+    {tag:'path', a:'d="M182 104 q-10 -26 -30 -34 M218 104 q10 -26 30 -34"', f:false},
+    {tag:'circle', a:'cx="150" cy="68" r="9"'},
+    {tag:'circle', a:'cx="250" cy="68" r="9"'},
+    {tag:'path', a:'d="M198 322 l-8 34 l-14 0 M202 322 l8 34 l14 0"', f:false}
+  ])},
+  {id:'frog', book:'animals', title:'ضِفدَع', svg: art([
+    {tag:'ellipse', a:'cx="200" cy="272" rx="96" ry="62"'},
+    {tag:'circle', a:'cx="152" cy="192" r="40"'},
+    {tag:'circle', a:'cx="248" cy="192" r="40"'},
+    {tag:'circle', a:'cx="152" cy="196" r="14"', f:false, fill:'#3D2B24'},
+    {tag:'circle', a:'cx="248" cy="196" r="14"', f:false, fill:'#3D2B24'},
+    {tag:'path', a:'d="M150 250 q50 40 100 0"', f:false},
+    {tag:'path', a:'d="M104 300 q-34 6 -34 32 q22 6 44 -12 z"'},
+    {tag:'path', a:'d="M296 300 q34 6 34 32 q-22 6 -44 -12 z"'},
+    {tag:'path', a:'d="M164 330 q-8 22 -28 26 M236 330 q8 22 28 26"', f:false},
+    {tag:'circle', a:'cx="200" cy="292" r="6"', f:false}
+  ])},
+  {id:'penguin', book:'animals', title:'بِطريق', svg: art([
+    {tag:'path', a:'d="M200 78 q72 0 78 96 q6 100 -18 148 q-16 30 -60 30 q-44 0 -60 -30 q-24 -48 -18 -148 q6 -96 78 -96 z"'},
+    {tag:'path', a:'d="M200 132 q46 0 50 68 q4 66 -12 96 q-10 20 -38 20 q-28 0 -38 -20 q-16 -30 -12 -96 q4 -68 50 -68 z"', f:false},
+    {tag:'circle', a:'cx="200" cy="118" r="44"'},
+    {tag:'circle', a:'cx="184" cy="112" r="8"', f:false, fill:'#3D2B24'},
+    {tag:'circle', a:'cx="216" cy="112" r="8"', f:false, fill:'#3D2B24'},
+    {tag:'path', a:'d="M200 124 l-16 18 h32 z"'},
+    {tag:'path', a:'d="M128 208 q-30 44 -6 76 q18 -6 24 -34 z"'},
+    {tag:'path', a:'d="M272 208 q30 44 6 76 q-18 -6 -24 -34 z"'},
+    {tag:'path', a:'d="M170 348 q-4 26 -26 28 q22 8 34 -10 z"'},
+    {tag:'path', a:'d="M230 348 q4 26 26 28 q-22 8 -34 -10 z"'}
+  ])},
+  {id:'icecream', book:'things', title:'مُثَلَّجات', svg: art([
+    {tag:'path', a:'d="M156 208 h88 l-40 128 q-4 12 -8 0 z"'},
+    {tag:'path', a:'d="M164 232 l72 26 M172 268 l56 20 M180 304 l40 14"', f:false},
+    {tag:'circle', a:'cx="168" cy="170" r="46"'},
+    {tag:'circle', a:'cx="232" cy="170" r="46"'},
+    {tag:'circle', a:'cx="200" cy="120" r="46"'},
+    {tag:'path', a:'d="M200 76 q-18 -20 -4 -34 q10 -8 18 2 q6 -14 18 -6 q12 8 2 22 z"'},
+    {tag:'circle', a:'cx="200" cy="34" r="8"', f:false}
+  ])},
+  {id:'umbrella', book:'things', title:'شَمسِيَّة', svg: art([
+    {tag:'path', a:'d="M64 208 q0 -128 136 -128 q136 0 136 128 q-34 -26 -68 0 q-34 -26 -68 0 q-34 -26 -68 0 q-34 -26 -68 0 z"'},
+    {tag:'path', a:'d="M200 80 v-26"', f:false},
+    {tag:'path', a:'d="M132 208 q0 -128 68 -128 q68 0 68 128"', f:false},
+    {tag:'path', a:'d="M200 208 v122 q0 34 -36 34 q-30 0 -34 -28"', f:false},
+    {tag:'path', a:'d="M64 208 q34 -26 68 0 M200 208 q34 -26 68 0"', f:false}
+  ])},
+  {id:'cake', book:'things', title:'كِيكة', svg: art([
+    {tag:'path', a:'d="M92 250 h216 v96 q0 12 -12 12 h-192 q-12 0 -12 -12 z"'},
+    {tag:'path', a:'d="M92 250 q18 -22 36 0 q18 -22 36 0 q18 -22 36 0 q18 -22 36 0 q18 -22 36 0 q18 -22 36 0 v22 h-216 z"'},
+    {tag:'path', a:'d="M92 296 h216"', f:false},
+    {tag:'path', a:'d="M200 250 v-56"', f:false},
+    {tag:'path', a:'d="M200 194 q-16 -14 -2 -30 q8 -10 16 0 q10 -12 18 -2 q10 12 -8 26 q-8 8 -24 6 z"'},
+    {tag:'circle', a:'cx="140" cy="322" r="9"', f:false},
+    {tag:'circle', a:'cx="200" cy="330" r="9"', f:false},
+    {tag:'circle', a:'cx="260" cy="322" r="9"', f:false}
+  ])},
+  {id:'cup', book:'things', title:'كوبايَة', svg: art([
+    {tag:'path', a:'d="M108 160 h150 l-18 168 q-2 20 -22 20 h-70 q-20 0 -22 -20 z"'},
+    {tag:'path', a:'d="M258 196 q54 -6 54 40 q0 46 -58 42"', f:false},
+    {tag:'path', a:'d="M120 210 h130"', f:false},
+    {tag:'path', a:'d="M150 122 q-14 -22 2 -40 M196 122 q-14 -22 2 -40 M242 122 q-14 -22 2 -40"', f:false},
+    {tag:'ellipse', a:'cx="330" cy="300" rx="30" ry="18"'}
+  ])},
+  {id:'rainbow', book:'sky', title:'قَوس قُزَح', svg: art([
+    {tag:'path', a:'d="M60 300 q0 -160 140 -160 q140 0 140 160"', f:false},
+    {tag:'path', a:'d="M92 300 q0 -128 108 -128 q108 0 108 128"', f:false},
+    {tag:'path', a:'d="M124 300 q0 -96 76 -96 q76 0 76 96"', f:false},
+    {tag:'path', a:'d="M40 320 q-22 0 -22 -20 q0 -18 20 -20 q4 -20 26 -20 q20 0 24 18 q18 0 18 20 q0 22 -22 22 z"'},
+    {tag:'path', a:'d="M360 320 q22 0 22 -20 q0 -18 -20 -20 q-4 -20 -26 -20 q-20 0 -24 18 q-18 0 -18 20 q0 22 22 22 z"'}
+  ])},
+  {id:'raincloud', book:'sky', title:'غِيمة ومَطَر', svg: art([
+    {tag:'path', a:'d="M118 216 q-46 0 -46 -44 q0 -42 44 -44 q6 -46 58 -46 q48 0 58 40 q46 -6 52 38 q4 46 -44 56 z"'},
+    {tag:'path', a:'d="M124 258 q-8 20 -4 34 M172 258 q-8 24 -4 42 M220 258 q-8 20 -4 34 M268 258 q-8 24 -4 42"', f:false},
+    {tag:'circle', a:'cx="96" cy="322" r="8"', f:false},
+    {tag:'circle', a:'cx="146" cy="336" r="8"', f:false},
+    {tag:'circle', a:'cx="196" cy="322" r="8"', f:false},
+    {tag:'circle', a:'cx="246" cy="336" r="8"', f:false},
+    {tag:'circle', a:'cx="296" cy="322" r="8"', f:false}
+  ])},
+  {id:'rocket', book:'sky', title:'صاروخ', svg: art([
+    {tag:'path', a:'d="M200 52 q54 52 54 132 q0 66 -22 104 h-64 q-22 -38 -22 -104 q0 -80 54 -132 z"'},
+    {tag:'circle', a:'cx="200" cy="150" r="26"', f:false},
+    {tag:'circle', a:'cx="200" cy="150" r="14"'},
+    {tag:'path', a:'d="M146 218 q-40 22 -40 66 q34 -6 54 -34 z"'},
+    {tag:'path', a:'d="M254 218 q40 22 40 66 q-34 -6 -54 -34 z"'},
+    {tag:'path', a:'d="M178 288 q-6 34 22 56 q28 -22 22 -56 z"'},
+    {tag:'path', a:'d="M188 296 q-2 22 12 34 q14 -12 12 -34 z"', f:false},
+    {tag:'circle', a:'cx="86" cy="120" r="9"'},
+    {tag:'circle', a:'cx="316" cy="96" r="11"'},
+    {tag:'circle', a:'cx="306" cy="180" r="7"'}
   ])}
 ];
 
 const BOOKS = [
-  {id:'animals', title:'كتاب الحيوانات', emoji:'🐾', pages:['cat','fish','butterfly','birdp','rabbitp','bearp','duckp']},
-  {id:'things', title:'كتاب الحاجات', emoji:'🏠', pages:['house','flower','car','star','balloon','apple']},
-  {id:'sky', title:'كتاب السما والمركب', emoji:'🌙', pages:['moonp','sunp','boatp','treep','heartp']}
+  {id:'animals', title:'كتاب الحيوانات', emoji:'🐾', pages:['cat','fish','butterfly','birdp','rabbitp','bearp','duckp','elephant','turtle','bee','frog','penguin']},
+  {id:'things', title:'كتاب الحاجات', emoji:'🏠', pages:['house','flower','car','star','balloon','apple','icecream','umbrella','cake','cup']},
+  {id:'sky', title:'كتاب السما والمركب', emoji:'🌙', pages:['moonp','sunp','boatp','treep','heartp','rainbow','raincloud','rocket']}
 ];
 
 const PALETTE = ['#EF5B5B','#FF9F45','#FFD93B','#6FCF7A','#2BB3A3','#3FA5DB','#8B7BD8','#FF9EC4','#8D5A38','#3D2B24','#FFFFFF','#F6DDA8'];
@@ -258,7 +383,7 @@ function openDraw(){
     cv.toBlob((blob)=>{
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = 'bulbul-drawing.png'; a.click();
+      a.href = url; a.download = 'abset-teflak-drawing.png'; a.click();
       setTimeout(()=>URL.revokeObjectURL(url), 4000);
       toast('اتحفظت الصورة');
     }, 'image/png');
@@ -350,7 +475,7 @@ R.coloringPage = function(id){
       ctx.drawImage(img,0,0,800,800);
       cv.toBlob((blob)=>{
         const url = URL.createObjectURL(blob);
-        const a = document.createElement('a'); a.href = url; a.download = 'bulbul-coloring.png'; a.click();
+        const a = document.createElement('a'); a.href = url; a.download = 'abset-teflak-coloring.png'; a.click();
         setTimeout(()=>URL.revokeObjectURL(url), 4000);
         toast('اتحفظت الصورة');
       },'image/png');
