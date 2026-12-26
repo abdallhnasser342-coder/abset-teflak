@@ -405,7 +405,7 @@ routes.letters = function(){
       return;
     }
     $('#lwrap').innerHTML = `
-      <div class="letter-card">
+      <div class="letter-card" id="lcard" style="cursor:pointer">
         <div class="letter-big" data-test="letter">${L.l}</div>
         <div class="letter-word">${esc(L.name)}</div>
         <div class="letter-emoji">${L.emoji}</div>
@@ -413,15 +413,16 @@ routes.letters = function(){
       </div>
       <div class="learn-nav">
         <button class="btn ghost sm" id="lprev">→ السابق</button>
-        <button class="btn teal sm" id="lsay">🔊 اسمع</button>
+        ${L.snd?'<button class="btn teal sm" id="lsay">🔊 صوت '+esc(L.word)+'</button>':''}
         <button class="btn sm" id="lnext">التالي ←</button>
       </div>
       <div class="dots mt14">${LETTERS.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>`;
     if (!S.letters.includes(L.l)){ S.letters.push(L.l); save(); }
-    if (say) speak(L.name+'. '+L.word+'.');
+    const playLetter = ()=>{ if(!L.snd) return; SFX.tap(); playAnimalFile(L.snd); };
+    const lc = $('#lcard'); if (lc) lc.onclick = playLetter;
+    const ls = $('#lsay'); if (ls) ls.onclick = playLetter;
     $('#lprev').onclick=()=>{ SFX.tap(); i=(i-1+LETTERS.length)%LETTERS.length; paint(true); };
     $('#lnext').onclick=()=>{ SFX.tap(); i=(i+1)%LETTERS.length; paint(true); };
-    $('#lsay').onclick=()=>{ SFX.tap(); speak(L.name+'. '+L.word+'.'); };
   }
   paint(true);
 };
@@ -506,8 +507,8 @@ const ANIMAL_SOUNDS = {
   'بَطَّة':'animal-duck.mp3', 'ضِفْدَع':'animal-frog.mp3', 'أَسَد':'animal-lion-call.mp3'
 };
 let _animalAudio = null;
-function playAnimal(name){
-  const f = ANIMAL_SOUNDS[name]; if (!f) return false;
+function playAnimalFile(f){
+  if (!f) return false;
   try{
     if (_animalAudio) { _animalAudio.pause(); }
     _animalAudio = new Audio(f);
@@ -516,6 +517,7 @@ function playAnimal(name){
     return true;
   }catch(e){ return false; }
 }
+function playAnimal(name){ return playAnimalFile(ANIMAL_SOUNDS[name]); }
 routes.animals = function(){
   setTitle('الحيوانات', true);
   const list = ANIMALS.filter(a=>ANIMAL_SOUNDS[a.name]);
