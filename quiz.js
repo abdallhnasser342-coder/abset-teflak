@@ -89,7 +89,7 @@ function playSound(file){
 
 window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, {
   quiz: function(){
-    B().setTitle('أسئلة وألعاب ذكاء', true);
+    B().setTitle('أسئلة وألعاب', true);
     const S = B().S;
     S.quiz = S.quiz || {best:{}};
     const el = hh(`<div>
