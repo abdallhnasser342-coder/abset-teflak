@@ -5,6 +5,8 @@ function B(){ return window.BULBUL; }
 function hh(x){ return B().h(x); }
 function esc(s){ return B().esc(s); }
 function ar(n){ return B().arNum(n); }
+const W = ['صفر','واحد','اتنين','تلاتة','أربعة','خمسة','ستة','سبعة','تمانية','تسعة','عشرة'];
+function w(n){ return W[n] || String(n); }
 function SFX(){ return B().SFX; }
 
 const SHAPE_SVG = {
@@ -102,7 +104,7 @@ window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, {
       <div class="grid2">
         ${QUIZZES.map((q,qi)=>`<button class="gcard" data-quiz="${q.id}" data-test="quiz-${q.id}" style="${(QUIZZES.length%2===1 && qi===QUIZZES.length-1)?'grid-column:1 / -1':''}">
           <span class="g-ic">${q.ic}</span><span class="g-ti">${esc(q.title)}</span>
-          <span class="g-sub">${esc(q.sub)}${S.quiz.best[q.id]?' · أحسن نتيجة '+ar(S.quiz.best[q.id])+'/'+ar(6):''}</span>
+          <span class="g-sub">${esc(q.sub)}${S.quiz.best[q.id]?' · أحسن نتيجة '+w(S.quiz.best[q.id])+' من ستة':''}</span>
         </button>`).join('')}
       </div>
       <div class="hint">٦ أسئلة في كل لعبة. دوس على الإجابة الصح.</div>
@@ -151,8 +153,8 @@ window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, {
       round++;
       locked = false;
       q = makeQ(id);
-      prog.textContent = 'سؤال ' + ar(round) + ' من ' + ar(TOTAL);
-      score.textContent = '⭐ ' + ar(correct);
+      prog.textContent = 'سؤال ' + w(round) + ' من ' + w(TOTAL);
+      score.textContent = correct ? (w(correct) + ' صح ⭐') : '⭐';
       prompt.textContent = q.prompt;
       if(q.kind==='color'){
         stage.innerHTML = `<div style="width:150px;height:150px;border-radius:36px;background:${q.hex};box-shadow:0 8px 0 rgba(0,0,0,.08), inset 0 -14px 0 rgba(0,0,0,.06)"></div>`;
@@ -177,7 +179,7 @@ window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, {
       if(b.dataset.opt === q.right){
         locked = true; correct++;
         b.style.background = '#2BB3A3'; b.style.boxShadow = '0 5px 0 #1E9385';
-        score.textContent = '⭐ ' + ar(correct);
+        score.textContent = w(correct) + ' صح ⭐';
         SFX().ok();
         showPraise(round>=TOTAL ? 'خلصت اللعبة!' : 'برافو! صح ⭐');
         setTimeout(next, 850);
@@ -194,9 +196,9 @@ window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, {
       B().save();
       let awarded = false;
       if(correct >= 4){ if(B().addStar) B().addStar(2); if(B().confetti) B().confetti(); SFX().win(); awarded = true; }
-      prog.textContent = 'خلصت ' + ar(TOTAL) + ' أسئلة';
+      prog.textContent = 'خلصت ' + w(TOTAL) + ' أسئلة';
       prompt.textContent = 'نتيجتك';
-      stage.innerHTML = `<div class="center" style="font-size:22px;font-weight:900;line-height:1.8">عرفت <span style="color:#2BB3A3">${ar(correct)}</span> من ${ar(TOTAL)}<br><span style="font-size:15px;color:#8A7B6B">${correct>=4?'برافو! انت شاطر':'جرّب تاني وتطلع أحسن'}</span></div>`;
+      stage.innerHTML = `<div class="center" style="font-size:22px;font-weight:900;line-height:1.8">عرفت <span style="color:#2BB3A3">${w(correct)}</span> من ${w(TOTAL)}<br><span style="font-size:15px;color:#8A7B6B">${correct>=4?'برافو! انت شاطر':'جرّب تاني وتطلع أحسن'}</span></div>`;
       optsBox.innerHTML = `<button class="btn" data-again="1" style="font-size:16px;white-space:nowrap;padding:16px 10px">العب تاني</button><button class="btn ghost" data-back="1" style="font-size:16px;white-space:nowrap;padding:16px 10px">أسئلة تانية</button>`;
       showPraise(awarded ? 'خدت نجمتين ⭐⭐' : 'محاولة حلوة 💛');
       optsBox.addEventListener('click',(ev)=>{
