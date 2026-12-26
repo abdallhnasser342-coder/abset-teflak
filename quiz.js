@@ -94,7 +94,7 @@ window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, {
     S.quiz = S.quiz || {best:{}};
     const el = hh(`<div>
       <div class="grid2">
-        ${QUIZZES.map(q=>`<button class="gcard" data-quiz="${q.id}" data-test="quiz-${q.id}">
+        ${QUIZZES.map((q,qi)=>`<button class="gcard" data-quiz="${q.id}" data-test="quiz-${q.id}" style="${(QUIZZES.length%2===1 && qi===QUIZZES.length-1)?'grid-column:1 / -1':''}">
           <span class="g-ic">${q.ic}</span><span class="g-ti">${esc(q.title)}</span>
           <span class="g-sub">${esc(q.sub)}${S.quiz.best[q.id]?' · أحسن نتيجة '+ar(S.quiz.best[q.id])+'/'+ar(6):''}</span>
         </button>`).join('')}
@@ -102,7 +102,7 @@ window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, {
       <div class="hint">٦ أسئلة في كل لعبة. دوس على الإجابة الصح.</div>
     </div>`);
     B().screen().appendChild(el);
-    if(B().gateSection) B().gateSection(el, 'pack:learn', 'quiz');
+    if(B().gateSection) B().gateSection(el, 'pack:games', 'quiz');
     el.addEventListener('click',(ev)=>{
       const b = ev.target.closest('[data-quiz]');
       if(!b) return;
@@ -186,12 +186,13 @@ window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, {
       const best = S.quiz.best[id] || 0;
       if(correct > best){ S.quiz.best[id] = correct; }
       B().save();
-      if(correct >= 4){ if(B().addStar) B().addStar(2); if(B().confetti) B().confetti(); SFX().win(); }
-      prog.textContent = 'خلصت!';
+      let awarded = false;
+      if(correct >= 4){ if(B().addStar) B().addStar(2); if(B().confetti) B().confetti(); SFX().win(); awarded = true; }
+      prog.textContent = 'خلصت ' + ar(TOTAL) + ' أسئلة';
       prompt.textContent = 'نتيجتك';
       stage.innerHTML = `<div class="center" style="font-size:22px;font-weight:900;line-height:1.8">عرفت <span style="color:#2BB3A3">${ar(correct)}</span> من ${ar(TOTAL)}<br><span style="font-size:15px;color:#8A7B6B">${correct>=4?'برافو! انت شاطر':'جرّب تاني وتطلع أحسن'}</span></div>`;
       optsBox.innerHTML = `<button class="btn" data-again="1" style="font-size:16px;white-space:nowrap;padding:16px 10px">العب تاني</button><button class="btn ghost" data-back="1" style="font-size:16px;white-space:nowrap;padding:16px 10px">أسئلة تانية</button>`;
-      showPraise(correct>=4 ? 'خدت نجمتين ⭐⭐' : 'محاولة حلوة 💛');
+      showPraise(awarded ? 'خدت نجمتين ⭐⭐' : 'محاولة حلوة 💛');
       optsBox.addEventListener('click',(ev)=>{
         if(ev.target.closest('[data-again]')){ B().go('#/quizplay/' + id); }
         if(ev.target.closest('[data-back]')){ B().go('#/quiz'); }
