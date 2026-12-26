@@ -112,53 +112,15 @@ R.songs = function(){
     ${SONGS.map((s,si)=>`<div class="card mt14" data-song="${s.id}">
       <div class="row" style="justify-content:space-between">
         <div style="font-weight:900;font-size:19px">${s.emoji} ${esc(s.title)}${si>=3 && !window.COMMERCE.hasAccess('songs') ? ` <span class="note">🔒 ${window.COMMERCE.priceLabel('pack:songs')}</span>`:''}</div>
-        <button class="big-play" style="width:56px;height:56px;font-size:24px" data-play="${s.id}">🔊</button>
+
       </div>
       <div class="mt8" data-lines="${s.id}">
-        ${s.lines.map((l,i)=>`<div class="song-line" data-i="${i}" style="font-size:19px;font-weight:800;padding:4px 0;opacity:.55">${esc(l)}</div>`).join('')}
+        ${s.lines.map((l,i)=>`<div class="song-line" data-i="${i}" style="font-size:19px;font-weight:800;padding:4px 0">${esc(l)}</div>`).join('')}
       </div>
     </div>`).join('')}
     <div class="note center mt14">كل الأناشيد كلمات أصلية لابسط طفلك، وبتتقرا بصوت الجهاز.</div>
   </div>`);
   B().screen().appendChild(el);
-  el.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',()=>{
-    const s = SONGS.find(x=>x.id===b.dataset.play);
-    if (!window.COMMERCE.hasAccess('song:'+s.id)) return B().lockedScreen('pack:songs');
-    const box = el.querySelector(`[data-lines="${s.id}"]`);
-    const lines = Array.from(box.querySelectorAll('.song-line'));
-    lines.forEach(l=>l.style.opacity = .35);
-    SFX().tap();
-    const gmap = (window.AUDIO_MAP && window.AUDIO_MAP.songs && window.AUDIO_MAP.songs[s.id]) || null;
-    if (gmap){
-      if (box._au && !box._au.paused){ box._au.pause(); b.textContent='🔊'; return; }
-      if (!box._au){
-        box._au = new Audio('song-'+s.id+'.mp3');
-        window.__lastAudio = box._au;
-        box._au.preload = 'auto';
-        box._au.addEventListener('timeupdate', ()=>{
-          const t = box._au.currentTime; let idx = 0;
-          for (let i=0;i<gmap.length;i++) if (t >= gmap[i]-0.05) idx = i;
-          lines.forEach((l,i)=>l.style.opacity = i===idx ? 1 : .35);
-        });
-        box._au.addEventListener('ended', ()=>{ b.textContent='🔊'; });
-        box._au.addEventListener('error', ()=>{ b.textContent='⚠️'; });
-      }
-      b.textContent = '⏸';
-      box._au.currentTime = 0;
-      box._au.play().catch(()=>{ b.textContent='⚠️'; });
-      return;
-    }
-    let i = 0;
-    const next = () => {
-      if (i >= s.lines.length) return;
-      lines.forEach(l=>l.style.opacity = .35);
-      lines[i].style.opacity = 1;
-      const u = B().speakChain(s.lines[i], next);
-      i++;
-      if (!u) setTimeout(next, 1600);
-    };
-    next();
-  }));
 };
 
 window.SONGS = SONGS;

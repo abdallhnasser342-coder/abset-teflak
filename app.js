@@ -356,7 +356,7 @@ routes.story = function(id){
     <div class="reader-text" id="rText"></div>
     <div class="reader-nav">
       <button class="icon-btn" id="prev" aria-label="السابق">→</button>
-      <button class="big-play" id="play" aria-label="اسمع">🔊</button>
+      <div style="width:8px"></div>
       <button class="icon-btn" id="next" aria-label="التالي">←</button>
     </div>
   </div>`);
@@ -382,48 +382,6 @@ routes.story = function(id){
     if (page<st.pages.length-1){ page++; paint(true); }
     else { stopSpeak(); confetti(); SFX.win(); toast('خلصت الحكاية! نجمة ⭐'); }
   });
-  const playBtn = $('#play',wrap);
-  const tmap = (window.AUDIO_MAP && window.AUDIO_MAP.stories && window.AUDIO_MAP.stories[st.id]) || null;
-  let au = null;
-  function stopAudio(){ if (au){ try{ au.pause(); }catch(e){} } }
-  playBtn.addEventListener('click', ()=>{
-    SFX.tap();
-    if (tmap){
-      if (au && !au.paused){ stopAudio(); playBtn.textContent='🔊'; return; }
-      if (!au){
-        au = new Audio('story-'+st.id+'.mp3');
-        window.__lastAudio = au;
-        au.preload = 'auto';
-        au.addEventListener('timeupdate', ()=>{
-          const t = au.currentTime; let idx = 0;
-          for (let i=0;i<tmap.length;i++) if (t >= tmap[i]-0.05) idx = i;
-          if (idx !== page){ page = idx; paint(false); }
-        });
-        au.addEventListener('ended', ()=>{ playBtn.textContent='🔊'; });
-        au.addEventListener('error', ()=>{ playBtn.textContent='⚠️'; audioHelpSheet(); });
-      }
-      playBtn.textContent = '⏸';
-      try{ au.currentTime = tmap[page] || 0; }catch(e){}
-      au.play().catch(()=>{ playBtn.textContent='⚠️'; audioHelpSheet(); });
-      return;
-    }
-    const before = window.__bulbulSpoke||0;
-    paint(true);
-    playBtn.textContent = '⏳';
-    setTimeout(()=>{
-      const spoke = (window.__bulbulSpoke||0) > before;
-      playBtn.textContent = spoke ? '🔊' : '⚠️';
-      if (!spoke){
-        $('#rText',wrap).innerHTML = `<div style="font-size:16px;line-height:1.9">${esc(st.pages[page].t)}</div>
-          <button class="btn ghost sm mt8" id="vhelpBtn">إزاي أشغّل الصوت؟</button>`;
-        const vb = $('#vhelpBtn',wrap); if (vb) vb.addEventListener('click', audioHelpSheet);
-      } else setTimeout(()=>{ playBtn.textContent='🔊'; }, 1200);
-    }, 1500);
-  });
-  const _prev = $('#prev',wrap), _next = $('#next',wrap);
-  _prev.addEventListener('click', ()=>{ if (au) stopAudio(); playBtn.textContent='🔊'; });
-  _next.addEventListener('click', ()=>{ if (au) stopAudio(); playBtn.textContent='🔊'; });
-  window.addEventListener('hashchange', ()=>{ if (au) stopAudio(); }, {once:true});
   paint(true);
 };
 
@@ -539,18 +497,36 @@ routes.shapes = function(){
   $$('[data-shape]').forEach(b=>b.addEventListener('click',()=>{ SFX.tap(); speak(b.dataset.shape); }));
 };
 
+const ANIMAL_SOUNDS = {
+  'قِطَّة':'animal-cat.mp3', 'كَلْب':'animal-dog.mp3', 'بَقَرَة':'animal-cow.mp3', 'خَرُوف':'animal-sheep.mp3',
+  'عُصْفُور':'animal-bird.mp3', 'حُصَان':'animal-horse.mp3', 'فِيل':'animal-elephant.mp3', 'نَحْلَة':'animal-bee.mp3'
+};
+let _animalAudio = null;
+function playAnimal(name){
+  const f = ANIMAL_SOUNDS[name]; if (!f) return false;
+  try{
+    if (_animalAudio) { _animalAudio.pause(); }
+    _animalAudio = new Audio(f);
+    window.__lastAnimalAudio = _animalAudio;
+    _animalAudio.play().catch(()=>{});
+    return true;
+  }catch(e){ return false; }
+}
 routes.animals = function(){
   setTitle('الحيوانات', true);
+  const list = ANIMALS.filter(a=>ANIMAL_SOUNDS[a.name]);
   const _aw = h(`<div>
     <div class="grid2">
-      ${ANIMALS.map(a=>`<button class="gcard" data-animal="${esc(a.name)}" data-sound="${esc(a.sound)}">
+      ${list.map(a=>`<button class="gcard" data-animal="${esc(a.name)}" data-test="animal-${esc(a.name)}">
         <span class="g-ic">${a.emoji}</span><span class="g-ti">${esc(a.name)}</span>
-        <span class="g-sub">${esc(a.sound)}</span></button>`).join('')}
-    </div><div class="hint">دوس على الحيوان تسمع اسمه وصوته.</div></div>`);
+        <span class="g-sub">🔊 اسمع صوته</span></button>`).join('')}
+    </div><div class="hint">دوس على الحيوان تسمع صوته الحقيقي.</div></div>`);
   screen().appendChild(_aw); gateSection(_aw, 'pack:learn', 'animals');
-  $$('[data-animal]').forEach(b=>b.addEventListener('click',()=>{ SFX.tap(); speak(b.dataset.animal+' بتقول '+b.dataset.sound); }));
+  $$('[data-animal]').forEach(b=>b.addEventListener('click',()=>{
+    SFX.tap(); const n=b.dataset.animal; playAnimal(n);
+    b.classList.add('ok'); setTimeout(()=>b.classList.remove('ok'),400);
+  }));
 };
-
 /* ---------- النجوم ---------- */
 routes.rewards = function(){
   const next = starsToNext();

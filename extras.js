@@ -231,6 +231,16 @@ R.about = function(){
         مفيش إعلانات. مفيش لينكات خارجية. مفيش شات. بيانات الطفل بتفضل على الموبايل، والحساب للكبير بس.
       </div>
     </div>
+    <div class="card mt14">
+      <div style="font-weight:900;font-size:18px">مصادر الأصوات والصور</div>
+      <div class="note" style="line-height:1.9;margin-top:6px">
+        أصوات الحيوانات من Wikimedia Commons، وكلها برخصة CC0 أو ملك عام:
+        ${(window.ANIMAL_CREDITS||[]).map(c=>`${esc(c.animal)} (${esc(c.license)})`).join(' · ')}
+      </div>
+      <div class="note" style="line-height:1.9">
+        رسومات الحكايات مولّدة خصيصًا للتطبيق، ومفيش صور أو أصوات من أي حد تاني.
+      </div>
+    </div>
     <button class="btn wide mt14" data-go="#/store">شوف المتجر والأسعار</button>
     <button class="btn ghost wide mt8" data-go="#/">تمام</button>
   </div>`);
