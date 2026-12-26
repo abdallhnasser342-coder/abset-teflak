@@ -67,9 +67,38 @@ let voices=[];
 function loadVoices(){ if(!('speechSynthesis' in window)) return; voices = window.speechSynthesis.getVoices()||[]; }
 if ('speechSynthesis' in window){ loadVoices(); try{ window.speechSynthesis.addEventListener('voiceschanged', loadVoices); }catch(e){} }
 function arVoice(){ if(!voices.length) loadVoices(); const ar=voices.filter(v=>/^ar/i.test(v.lang||'')); if(!ar.length) return null; return ar.find(v=>/ar-EG|ar_EG/i.test(v.lang))||ar.find(v=>/ar-SA|ar_SA/i.test(v.lang))||ar[0]; }
+let _voiceWarned = false;
+function voiceState(){
+  if (!('speechSynthesis' in window)) return 'unsupported';
+  if (!arVoice()) return 'novoice';
+  return 'ok';
+}
+function audioHelpSheet(){
+  const el = h(`<div class="sheet-wrap" id="vhelp">
+    <div class="sheet">
+      <h3 style="margin:0 0 8px">إزاي أشغّل الصوت؟</h3>
+      <div class="note" style="line-height:1.9">
+        ١. افتح إعدادات الموبايل.<br>
+        ٢. اللغة والإدخال ← تحويل النص لكلام (Text-to-speech).<br>
+        ٣. نزّل صوت «العربية» وخلّيه هو الافتراضي.<br>
+        ٤. ارجع للتطبيق وجرّب تاني.
+      </div>
+      <button class="btn wide mt14" data-close="1">تمام</button>
+    </div>
+  </div>`);
+  document.body.appendChild(el);
+  el.addEventListener('click', e=>{ if (e.target===el || e.target.dataset.close) el.remove(); });
+}
+function notifyNoVoice(reason){
+  if (_voiceWarned) return;
+  _voiceWarned = true;
+  toast('الصوت مش شغال على الجهاز ده — دوس على «إزاي أشغّل الصوت؟»', 4200);
+  setTimeout(()=>{ try{ audioHelpSheet(); }catch(e){} }, 600);
+}
 function speak(text, opts={}){
   if (!S.settings.sound && !opts.force) return false;
-  if (!('speechSynthesis' in window)) return false;
+  const vs = voiceState();
+  if (vs !== 'ok'){ notifyNoVoice(vs); return false; }
   try {
     if (!opts.chain) window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(String(text));
@@ -78,6 +107,9 @@ function speak(text, opts={}){
     u.rate = opts.rate || S.settings.rate || 0.95;
     u.pitch = opts.pitch || 1.05;
     if (opts.onend) u.onend = opts.onend;
+    let started = false;
+    u.onstart = ()=>{ started = true; };
+    u.onerror = ()=>{ if (!started) notifyNoVoice('error'); };
     window.speechSynthesis.speak(u);
     window.__bulbulSpoke = (window.__bulbulSpoke||0)+1;
     window.__bulbulLastSpoken = String(text);
@@ -174,23 +206,23 @@ const GAMES = [
 ];
 
 const TILES = [
-  {id:'stories',  lb:'الحكايات',        ic:'stories',  cls:'t-teal',  go:'#/stories',  item:'stories'},
+  {id:'stories',  lb:'الحكايات',        ic:'stories',  cls:'t-teal',  go:'#/stories',  item:'pack:stories'},
   {id:'letters',  lb:'الحروف العربية',  ic:'letters',  cls:'t-sun',   go:'#/letters'},
-  {id:'numbers',  lb:'الأرقام',         ic:'numbers',  cls:'t-grape', go:'#/numbers'},
-  {id:'colors',   lb:'الألوان',         ic:'shapes',   cls:'t-coral', go:'#/colors'},
-  {id:'shapes',   lb:'الأشكال',         ic:'shapes',   cls:'t-grass', go:'#/shapes'},
-  {id:'animals',  lb:'الحيوانات',       ic:'animals',  cls:'t-sky',   go:'#/animals'},
-  {id:'fruits',   lb:'فواكه وخضار',     ic:'fruits',   cls:'t-grass', go:'#/fruits'},
-  {id:'body',     lb:'جسم الإنسان',     ic:'body',     cls:'t-sky',   go:'#/body'},
+  {id:'numbers',  lb:'الأرقام',         ic:'numbers',  cls:'t-grape', go:'#/numbers',  item:'pack:learn'},
+  {id:'colors',   lb:'الألوان',         ic:'shapes',   cls:'t-coral', go:'#/colors',   item:'pack:learn'},
+  {id:'shapes',   lb:'الأشكال',         ic:'shapes',   cls:'t-grass', go:'#/shapes',   item:'pack:learn'},
+  {id:'animals',  lb:'الحيوانات',       ic:'animals',  cls:'t-sky',   go:'#/animals',  item:'pack:learn'},
+  {id:'fruits',   lb:'فواكه وخضار',     ic:'fruits',   cls:'t-grass', go:'#/fruits',   item:'pack:learn'},
+  {id:'body',     lb:'جسم الإنسان',     ic:'body',     cls:'t-sky',   go:'#/body',     item:'pack:learn'},
   {id:'memory',   lb:'لعبة الذاكرة',    ic:'memory',   cls:'t-coral', go:'#/game/memory'},
-  {id:'find',     lb:'الفرق والملاحظة', ic:'find',     cls:'t-sun',   go:'#/game/find'},
-  {id:'puzzle',   lb:'بازل',            ic:'puzzle',   cls:'t-grape', go:'#/game/puzzle', item:'pack:games'},
-  {id:'action',   lb:'حركة وسرعة',      ic:'action',   cls:'t-teal',  go:'#/game/action'},
+  {id:'find',     lb:'الفرق والملاحظة', ic:'find',     cls:'t-sun',   go:'#/game/find', item:'game:find'},
+  {id:'puzzle',   lb:'بازل',            ic:'puzzle',   cls:'t-grape', go:'#/game/puzzle', item:'game:puzzle'},
+  {id:'action',   lb:'حركة وسرعة',      ic:'action',   cls:'t-teal',  go:'#/game/action', item:'game:action'},
   {id:'songs',    lb:'أناشيد وأغاني',   ic:'songs',    cls:'t-sun',   go:'#/songs', item:'pack:songs'},
   {id:'personal', lb:'حكاية باسمك',     ic:'personal', cls:'t-grape', go:'#/personal', item:'pack:personal'},
   {id:'coloring', lb:'كتب التلوين',     ic:'coloring', cls:'t-coral', go:'#/coloring', item:'pack:coloring'},
   {id:'draw',     lb:'رسم حر',          ic:'draw',     cls:'t-teal',  go:'#/draw'},
-  {id:'manners',  lb:'آداب وسلوك',      ic:'manners',  cls:'t-grass', go:'#/manners', item:'pack:manners'},
+  {id:'manners',  lb:'آداب وسلوك',      ic:'manners',  cls:'t-grass', go:'#/manners', item:'pack:learn'},
   {id:'wheel',    lb:'عجلة حظ',         ic:'rewards',  cls:'t-grape', go:'#/wheel'},
   {id:'gifts',    lb:'هدايا',           ic:'manners',  cls:'t-coral', go:'#/gifts'},
   {id:'rewards',  lb:'نجومي وجوائزي',   ic:'rewards',  cls:'t-sun',   go:'#/rewards'},
@@ -244,11 +276,12 @@ routes.games = function(){
     <h2 class="sec">ألعاب</h2>
     <div class="grid2">
       ${GAMES.map(g=>{
-        const lock = g.item && !window.COMMERCE.hasAccess(g.item);
+        const key = g.id==='memory' ? null : 'game:'+g.id;
+        const lock = key && !window.COMMERCE.hasAccess(key);
         return `<button class="gcard ${lock?'locked':''}" data-go="#/game/${g.id}" data-test="game-${g.id}">
           <span class="g-ic">${g.emoji}</span>
           <span class="g-ti">${g.title}</span>
-          <span class="g-sub">${lock?'🔒 '+window.COMMERCE.priceLabel(g.item):g.sub}</span>
+          <span class="g-sub">${lock?'🔒 '+window.COMMERCE.priceLabel('pack:games'):g.sub}</span>
         </button>`;
       }).join('')}
     </div>
@@ -259,7 +292,8 @@ routes.games = function(){
 
 routes.game = function(id){
   const g = GAMES.find(x=>x.id===id) || GAMES[0];
-  if (g.item && !window.COMMERCE.hasAccess(g.item)) return lockedScreen(g.item);
+  const gkey = g.id==='memory' ? null : 'game:'+g.id;
+  if (gkey && !window.COMMERCE.hasAccess(gkey)) return lockedScreen('pack:games');
   setTitle(g.title, true);
   const wrap = h(`<div class="screen" style="padding:10px 16px 24px">
     <div class="game-top">
@@ -346,7 +380,22 @@ routes.story = function(id){
     if (page<st.pages.length-1){ page++; paint(true); }
     else { stopSpeak(); confetti(); SFX.win(); toast('خلصت الحكاية! نجمة ⭐'); }
   });
-  $('#play',wrap).addEventListener('click',()=>{ SFX.tap(); paint(true); });
+  const playBtn = $('#play',wrap);
+  playBtn.addEventListener('click', ()=>{
+    SFX.tap();
+    const before = window.__bulbulSpoke||0;
+    paint(true);
+    playBtn.textContent = '⏳';
+    setTimeout(()=>{
+      const spoke = (window.__bulbulSpoke||0) > before;
+      playBtn.textContent = spoke ? '🔊' : '⚠️';
+      if (!spoke){
+        $('#rText',wrap).innerHTML = `<div style="font-size:16px;line-height:1.9">${esc(st.pages[page].t)}</div>
+          <button class="btn ghost sm mt8" id="vhelpBtn">إزاي أشغّل الصوت؟</button>`;
+        const vb = $('#vhelpBtn',wrap); if (vb) vb.addEventListener('click', audioHelpSheet);
+      } else setTimeout(()=>{ playBtn.textContent='🔊'; }, 1200);
+    }, 1500);
+  });
   paint(true);
 };
 
@@ -357,6 +406,15 @@ routes.letters = function(){
   setTitle('الحروف', true);
   function paint(say){
     const L = LETTERS[i];
+    if (i >= 3 && !window.COMMERCE.hasAccess('pack:learn')){
+      $('#lwrap').innerHTML = `<div class="card center"><div style="font-size:44px">🔒</div>
+        <div style="font-weight:900;font-size:19px;margin:8px 0">باقي الحروف في باقة التعلّم</div>
+        <div class="muted">${window.COMMERCE.priceLabel('pack:learn')}</div>
+        <button class="btn wide mt14" data-go="#/store">شوف الباقة</button>
+        <button class="btn ghost wide mt8" id="lback">رجوع لأول حرف</button></div>`;
+      const lb = $('#lback'); if (lb) lb.onclick = ()=>{ i=0; paint(false); };
+      return;
+    }
     $('#lwrap').innerHTML = `
       <div class="letter-card">
         <div class="letter-big" data-test="letter">${L.l}</div>
@@ -385,6 +443,15 @@ routes.numbers = function(){
   setTitle('الأرقام', true);
   function paint(say){
     const N = NUMBERS[i];
+    if (i >= 3 && !window.COMMERCE.hasAccess('pack:learn')){
+      $('#nwrap').innerHTML = `<div class="card center"><div style="font-size:44px">🔒</div>
+        <div style="font-weight:900;font-size:19px;margin:8px 0">باقي الأرقام في باقة التعلّم</div>
+        <div class="muted">${window.COMMERCE.priceLabel('pack:learn')}</div>
+        <button class="btn wide mt14" data-go="#/store">شوف الباقة</button>
+        <button class="btn ghost wide mt8" id="nback">رجوع لأول رقم</button></div>`;
+      const nb = $('#nback'); if (nb) nb.onclick = ()=>{ i=0; paint(false); };
+      return;
+    }
     $('#nwrap').innerHTML = `
       <div class="letter-card">
         <div class="letter-big" data-test="number">${N.label}</div>
@@ -407,12 +474,14 @@ routes.numbers = function(){
 
 routes.colors = function(){
   setTitle('الألوان', true);
-  screen().appendChild(h(`<div>
+  const _cw = h(`<div>
     <div class="grid2">
       ${COLORS.map(c=>`<button class="gcard" data-color="${esc(c.name)}">
         <span style="width:64px;height:64px;border-radius:50%;background:${c.hex};box-shadow:inset 0 0 0 3px rgba(0,0,0,.08)"></span>
         <span class="g-ti">${esc(c.name)}</span></button>`).join('')}
-    </div><div class="hint">دوس على اللون تسمع اسمه.</div></div>`));
+    </div><div class="hint">دوس على اللون تسمع اسمه.</div></div>`);
+  screen().appendChild(_cw);
+  gateSection(_cw, 'pack:learn');
   $$('[data-color]').forEach(b=>b.addEventListener('click',()=>{ SFX.tap(); speak(b.dataset.color); }));
 };
 
@@ -432,23 +501,25 @@ function shapeSVG(key, col){
 routes.shapes = function(){
   setTitle('الأشكال', true);
   const palette=['#FF7A59','#2BB3A3','#FFC94A','#8B7BD8','#6FCF7A','#3FA5DB','#FF9EC4'];
-  screen().appendChild(h(`<div>
+  const _sw = h(`<div>
     <div class="grid2">
       ${SHAPES.map((s,i)=>`<button class="gcard" data-shape="${esc(s.name)}">
         <span style="width:70px;height:70px">${shapeSVG(s.key, palette[i%palette.length])}</span>
         <span class="g-ti">${esc(s.name)}</span></button>`).join('')}
-    </div><div class="hint">دوس على الشكل تسمع اسمه.</div></div>`));
+    </div><div class="hint">دوس على الشكل تسمع اسمه.</div></div>`);
+  screen().appendChild(_sw); gateSection(_sw, 'pack:learn');
   $$('[data-shape]').forEach(b=>b.addEventListener('click',()=>{ SFX.tap(); speak(b.dataset.shape); }));
 };
 
 routes.animals = function(){
   setTitle('الحيوانات', true);
-  screen().appendChild(h(`<div>
+  const _aw = h(`<div>
     <div class="grid2">
       ${ANIMALS.map(a=>`<button class="gcard" data-animal="${esc(a.name)}" data-sound="${esc(a.sound)}">
         <span class="g-ic">${a.emoji}</span><span class="g-ti">${esc(a.name)}</span>
         <span class="g-sub">${esc(a.sound)}</span></button>`).join('')}
-    </div><div class="hint">دوس على الحيوان تسمع اسمه وصوته.</div></div>`));
+    </div><div class="hint">دوس على الحيوان تسمع اسمه وصوته.</div></div>`);
+  screen().appendChild(_aw); gateSection(_aw, 'pack:learn');
   $$('[data-animal]').forEach(b=>b.addEventListener('click',()=>{ SFX.tap(); speak(b.dataset.animal+' بتقول '+b.dataset.sound); }));
 };
 
@@ -608,7 +679,8 @@ function askChild(force){
     const nm=($('#kidName').value||'').trim();
     S.child.name=nm; S.child.age=age; S.settings.onboarded=true; save();
     SFX.ok(); speak(nm?'أهلاً يا '+nm:'أهلاً بيك');
-    location.hash='#/'; render();
+    location.hash = S.settings.seenAbout ? '#/' : '#/about';
+    render();
   });
 }
 
@@ -691,6 +763,21 @@ async function afterAuth(email, j){
 }
 
 /* ---------- شاشة مقفولة ---------- */
+function gateSection(root, packKey){
+  try{
+    if (!root || window.COMMERCE.hasAccess(packKey)) return;
+    const cards = [...root.querySelectorAll('.gcard')];
+    cards.forEach((c,i)=>{
+      if (i < 3) return;
+      c.classList.add('locked');
+      const b = document.createElement('span');
+      b.className = 'tile-badge';
+      b.textContent = '🔒 ' + window.COMMERCE.priceLabel(packKey);
+      c.appendChild(b);
+      c.addEventListener('click', ev=>{ ev.preventDefault(); ev.stopImmediatePropagation(); lockedScreen(packKey); }, true);
+    });
+  }catch(e){}
+}
 function lockedScreen(itemId){
   const C = window.COMMERCE;
   setTitle('مقفول', true);
@@ -793,6 +880,7 @@ function applyTextScale(){
 
 /* ---------- التهيئة ---------- */
 window.BULBUL = {
+  gateSection,
   get S(){ return S; }, set S(v){ S=v; }, save, speak, speakChain, stopSpeak, toast, go, render, back,
   SFX, arNum, esc, $, $$, h, screen, setTitle, CONFIG, addStar, confetti, lockedScreen, api,
   get gateOk(){ return gateOk; }, set gateNext(v){ gateNext=v; }, applyTextScale

@@ -4,7 +4,10 @@
 
 const C = {
   currency: 'ج.م',
-  free: ['story:cat-star','story:salma-lemon','story:elephant-sneeze','game:memory','game:count','game:find'],
+  free: ['story:cat-star','story:salma-lemon','story:elephant-sneeze',
+         'game:memory','game:count','game:find',
+         'song:morning','song:helper','song:stars',
+         'coloring:cat','coloring:fish','coloring:butterfly'],
   items: [
     {id:'story:bulbul-song', kind:'story', title:'كوكو وأغنية الصبح', emoji:'🐦', price:50},
     {id:'story:bear-shadow', kind:'story', title:'الدبدوب اللي خاف من الظل', emoji:'🐻', price:50},
@@ -16,9 +19,12 @@ const C = {
   packs: [
     {id:'pack:stories', kind:'pack', title:'كل الحكايات', sub:'٦ حكايات بصوت واضح', emoji:'📚', price:200,
      unlocks:['story:bulbul-song','story:bear-shadow','story:habiba-sea','story:duck-lost','story:nono-brush','story:moon-night']},
-    {id:'pack:coloring', kind:'pack', title:'كتاب التلوين', sub:'٦ صفحات تلوين أصلية', emoji:'🖍️', price:50, unlocks:['coloring']},
-    {id:'pack:games', kind:'pack', title:'باك الألعاب', sub:'حرف وصورة + ألوان وأشكال + ركّب الصورة', emoji:'🎮', price:50,
-     unlocks:['game:letter','game:sort','game:puzzle']},
+    {id:'pack:coloring', kind:'pack', title:'كتاب التلوين', sub:'٢٧ صفحة زيادة (٣ مجانية)', emoji:'🖍️', price:50, unlocks:['coloring']},
+    {id:'pack:games', kind:'pack', title:'باك الألعاب', sub:'٩ ألعاب (غير لعبة الذاكرة المجانية)', emoji:'🎮', price:50,
+     unlocks:['game:action','game:tapcount','game:biggest','game:pattern','game:letter','game:sort','game:puzzle']},
+    {id:'pack:songs', kind:'pack', title:'الأناشيد', sub:'٩ أناشيد زيادة (٣ مجانية)', emoji:'🎵', price:50, unlocks:['songs']},
+    {id:'pack:learn', kind:'pack', title:'باقة التعلّم', sub:'الأرقام والألوان والأشكال والحيوانات والفواكه والجسم والآداب', emoji:'🧩', price:100,
+     unlocks:['numbers','colors','shapes','animals','fruits','body','manners']},
     {id:'pack:personal', kind:'pack', title:'حكاية باسم طفلك', sub:'٣ حكايات باسم الطفل', emoji:'✨', price:200, unlocks:['personal']}
   ],
   allAccess: {id:'all:access', kind:'all', title:'كل حاجة مفتوحة', sub:'كل الألعاب والحكايات والتلوين، شهر كامل', emoji:'👑', price:500},
@@ -444,5 +450,10 @@ R.admin = function(){
 };
 
 window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, R);
-window.COMMERCE = { C, hasAccess, priceOf, priceLabel, refreshAccount, loadConfig, credits, refCode, ownedIds };
+function gate(i, packKey){
+  if (!C.enabled) return true;
+  if (i < 3) return true;
+  return hasAccess(packKey);
+}
+window.COMMERCE = { C, hasAccess, gate, priceOf, priceLabel, refreshAccount, loadConfig, credits, refCode, ownedIds };
 })();

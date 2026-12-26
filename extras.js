@@ -190,6 +190,54 @@ R.library = function(){
 };
 
 /* ---------- الإعدادات ---------- */
+R.about = function(){
+  B().setTitle('عن التطبيق', true);
+  const C = window.COMMERCE.C;
+  const el = hh(`<div>
+    <div class="card">
+      <div style="font-weight:900;font-size:20px">ابسط طفلك</div>
+      <div class="note" style="line-height:1.95;margin-top:6px">
+        تطبيق حكايات وألعاب وتعلّم للأطفال من ٢ لـ٧ سنين، بالعربي المصري.
+        الطفل يلاقي حكايات مقروءة بصوت، وأناشيد، وصفحات تلوين، وألعاب، وحروف وأرقام وألوان وأشكال وحيوانات وفواكه وجسم وآداب.
+      </div>
+    </div>
+    <div class="card mt14">
+      <div style="font-weight:900;font-size:18px">إيه اللي ببلاش؟</div>
+      <div class="note" style="line-height:1.95;margin-top:6px">
+        أول ٣ حاجات في كل قسم: ٣ حكايات، ٣ ألعاب، ٣ صفحات تلوين، ٣ أناشيد، وأول ٣ في كل قسم تعلّم.
+        وكمان الرسم الحر والنجوم والهدايا وعجلة الحظ.
+      </div>
+    </div>
+    <div class="card mt14">
+      <div style="font-weight:900;font-size:18px">إيه اللي بفلوس؟</div>
+      <div class="note" style="line-height:1.95;margin-top:6px">
+        أي حاجة بعد التالتة في أي قسم، والسعر مكتوب عليها.
+        حكاية ${window.COMMERCE.priceLabel('story:bear-shadow')} · باك الألعاب ${window.COMMERCE.priceLabel('pack:games')} ·
+        كتاب التلوين ${window.COMMERCE.priceLabel('pack:coloring')} · الأناشيد ${window.COMMERCE.priceLabel('pack:songs')} ·
+        باقة التعلّم ${window.COMMERCE.priceLabel('pack:learn')} · كل الحكايات ${window.COMMERCE.priceLabel('pack:stories')} ·
+        حكاية باسم طفلك ${window.COMMERCE.priceLabel('pack:personal')} ·
+        كل حاجة مفتوحة ${window.COMMERCE.priceLabel('all:access')} في الشهر.
+      </div>
+    </div>
+    <div class="card mt14">
+      <div style="font-weight:900;font-size:18px">إزاي تدفع؟</div>
+      <div class="note" style="line-height:1.95;margin-top:6px">
+        تحويل فودافون كاش على ${esc(C.pay.vodafone)}، وبعدها تكتب رقم العملية — الحاجة بتتفتح على طول، والتحويل بيتراجع بعد كده.
+        أو تشتري كريدت من المتجر وتدفع منه.
+      </div>
+    </div>
+    <div class="card mt14">
+      <div class="note" style="line-height:1.95">
+        مفيش إعلانات. مفيش لينكات خارجية. مفيش شات. بيانات الطفل بتفضل على الموبايل، والحساب للكبير بس.
+      </div>
+    </div>
+    <button class="btn wide mt14" data-go="#/store">شوف المتجر والأسعار</button>
+    <button class="btn ghost wide mt8" data-go="#/">تمام</button>
+  </div>`);
+  B().screen().appendChild(el);
+  const st = S(); st.settings.seenAbout = true; save();
+};
+
 R.settings = function(){
   if (!B().gateOk){ B().gateNext='#/settings'; return B().go('#/gate'); }
   B().setTitle('الإعدادات', true);
@@ -289,6 +337,6 @@ R.settings = function(){
   el.querySelectorAll('[data-limit]').forEach(b=>b.addEventListener('click',()=>{ st.dailyLimit=parseInt(b.dataset.limit,10)||0; save(); B().render(); }));
 };
 
-window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, {library:R.library, settings:R.settings});
+window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, {library:R.library, settings:R.settings, about:R.about});
 window.LIBRARY = { libraryItems };
 })();

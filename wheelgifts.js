@@ -12,9 +12,9 @@ const PRIZES = [
   {kind:'star', n:1, label:'نجمة', emoji:'⭐', color:'#FFC94A'},
   {kind:'star', n:2, label:'نجمتين', emoji:'🌟', color:'#FFB01F'},
   {kind:'sticker', n:1, label:'ستيكر', emoji:'🎁', color:'#8B7BD8'},
-  {kind:'story', n:1, label:'حكاية', emoji:'📖', color:'#2BB3A3'},
+  {kind:'star', n:3, label:'٣ نجوم', emoji:'✨', color:'#2BB3A3'},
   {kind:'star', n:1, label:'نجمة', emoji:'⭐', color:'#FFC94A'},
-  {kind:'coloring', n:1, label:'تلوين', emoji:'🖍️', color:'#FF7A59'},
+  {kind:'sticker', n:1, label:'ستيكر', emoji:'🎈', color:'#FF7A59'},
   {kind:'sticker', n:1, label:'ستيكر', emoji:'🎀', color:'#FF9EC4'},
   {kind:'star', n:2, label:'نجمتين', emoji:'🌟', color:'#FFB01F'}
 ];
@@ -79,20 +79,7 @@ R.wheel = function(){
         if (next){ S().stickers.push(next); save(); label = 'ستيكر ' + next; }
         else { B().addStar(2); label='نجمتين'; }
       }
-      if (prize.kind==='story'){
-        const locked = (window.STORIES||[]).filter(x=>!window.COMMERCE.hasAccess('story:'+x.id));
-        if (locked.length){
-          const pick = locked[Math.floor(Math.random()*locked.length)];
-          const s2=S(); s2.freeGrants = s2.freeGrants||[]; s2.freeGrants.push('story:'+pick.id); save();
-          label = 'حكاية «'+pick.title+'»';
-        } else { B().addStar(2); label='نجمتين'; }
-      }
-      if (prize.kind==='coloring'){
-        if (!window.COMMERCE.hasAccess('coloring')){
-          const s3=S(); s3.freeGrants = s3.freeGrants||[]; s3.freeGrants.push('coloring'); save();
-          label='كتاب التلوين مفتوح النهاردة';
-        } else { B().addStar(1); label='نجمة'; }
-      }
+
       const s4=S(); s4.wheel = { date: today, prize: label }; save();
       el.querySelector('#wheelMsg').textContent = 'مبروك! ' + label;
       btn.textContent = 'خلصت النهاردة';

@@ -100,7 +100,7 @@ const STORIES = [
     ]
   },
   {
-    id:'salma-lemon', title:'سلمى واللَّيمونة', emoji:'🍋', free:true,
+    id:'salma-lemon', title:'سلمى واللَّيمونة', emoji:'🍋', free:false,
     pages:[
       {t:'سلمى لقيت ليمونة صفرا وقعت من الشجرة.',
        s:{sky:'day', ground:'grass', items:[{t:'tree',x:300,y:250,s:1.5},{t:'girl',x:150,y:260,s:1.3},{t:'lemon',x:200,y:270,s:0.6}]}},
@@ -115,7 +115,7 @@ const STORIES = [
     ]
   },
   {
-    id:'elephant-sneeze', title:'الفيل اللي مش عارف يَعْطِس', emoji:'🐘', free:true,
+    id:'elephant-sneeze', title:'الفيل اللي مش عارف يَعْطِس', emoji:'🐘', free:false,
     pages:[
       {t:'كان في فيل صغير اسمه فوفو، عايز يَعْطِس ومش عارف.',
        s:{sky:'day', ground:'grass', items:[{t:'elephant',x:200,y:265,s:1.6}]}},

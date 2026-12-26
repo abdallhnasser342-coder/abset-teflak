@@ -392,8 +392,9 @@ function openDraw(){
 
 const R = {};
 
+const FREE_PAGES = ['cat','fish','butterfly'];
+function pageOpen(id){ return FREE_PAGES.includes(id) || window.COMMERCE.hasAccess('coloring'); }
 R.coloring = function(){
-  if (!window.COMMERCE.hasAccess('coloring')) return B().lockedScreen('pack:coloring');
   B().setTitle('كتب التلوين', true);
   const el = hh(`<div>
     <div class="hint" style="margin:0 0 12px">اختار كتاب، وبعدين لوّن بإيدك.</div>
@@ -402,9 +403,11 @@ R.coloring = function(){
       <div class="grid2 mt8">
         ${b.pages.map(pid=>{
           const p = PAGES.find(x=>x.id===pid);
-          return `<button class="gcard" data-page="${p.id}" data-test="coloring-${p.id}">
+          const open = pageOpen(p.id);
+          return `<button class="gcard ${open?'':'locked'}" data-page="${p.id}" data-test="coloring-${p.id}">
             <span style="width:100%">${p.svg}</span>
             <span class="g-ti">${esc(p.title)}</span>
+            ${open?'':`<span class="tile-badge">🔒 ${window.COMMERCE.priceLabel('pack:coloring')}</span>`}
           </button>`;
         }).join('')}
       </div>
@@ -412,12 +415,16 @@ R.coloring = function(){
     <button class="btn wide mt14" data-act="draw">رسم حر (من غير تلوين)</button>
   </div>`);
   B().screen().appendChild(el);
-  el.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{ SFX().tap(); B().go('#/coloring/'+b.dataset.page); }));
+  el.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{
+    SFX().tap();
+    if (!pageOpen(b.dataset.page)) return B().lockedScreen('pack:coloring');
+    B().go('#/coloring/'+b.dataset.page);
+  }));
   el.querySelector('[data-act="draw"]').addEventListener('click', openDraw);
 };
 
 R.coloringPage = function(id){
-  if (!window.COMMERCE.hasAccess('coloring')) return B().lockedScreen('pack:coloring');
+  if (!pageOpen(id)) return B().lockedScreen('pack:coloring');
   const page = PAGES.find(p=>p.id===id) || PAGES[0];
   B().setTitle(page.title, true);
   let color = PALETTE[0];

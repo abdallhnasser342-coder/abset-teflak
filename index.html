@@ -21,7 +21,7 @@
     <button id="backBtn" class="icon-btn" aria-label="رجوع" hidden>→</button>
     <div id="topTitle" class="top-title"></div>
     <button id="soundBtn" class="icon-btn" aria-label="الصوت">🔊</button>
-    <button id="moreBtn" class="icon-btn" aria-label="المزيد" data-test="more">⋮</button>
+    <button id="moreBtn" class="menu-btn" aria-label="القائمة" data-test="menu">☰ القائمة</button>
   </header>
 
   <main id="screen" class="screen" aria-live="polite"></main>
@@ -39,10 +39,17 @@
     <div class="sheet-handle"></div>
     <div class="sheet-title">المزيد</div>
     <button class="sheet-row" data-go="#/library"><span>📚</span><span>المكتبة</span></button>
+    <button class="sheet-row" data-go="#/stories"><span>📖</span><span>الحكايات</span></button>
+    <button class="sheet-row" data-go="#/games"><span>🎮</span><span>الألعاب</span></button>
+    <button class="sheet-row" data-go="#/coloring"><span>🖍️</span><span>التلوين</span></button>
+    <button class="sheet-row" data-go="#/songs"><span>🎵</span><span>الأناشيد</span></button>
+    <button class="sheet-row" data-go="#/letters"><span>🔤</span><span>التعلّم (حروف وأرقام وأكتر)</span></button>
+    <button class="sheet-row" data-go="#/store"><span>🛒</span><span>المتجر والأسعار</span></button>
     <button class="sheet-row" data-go="#/wheel"><span>🎡</span><span>عجلة حظ</span></button>
     <button class="sheet-row" data-go="#/gifts"><span>🎁</span><span>هدايا</span></button>
     <button class="sheet-row" data-go="#/rewards"><span>⭐</span><span>نجومي وجوائزي</span></button>
     <button class="sheet-row" data-go="#/settings"><span>⚙️</span><span>الإعدادات</span></button>
+    <button class="sheet-row" data-go="#/about"><span>ℹ️</span><span>عن التطبيق — إيه ببلاش وإيه بفلوس</span></button>
     <button class="sheet-row" data-go="#/parent"><span>👩‍👦</span><span>للماما وبابا</span></button>
     <div class="sheet-sep"></div>
     <div class="sheet-row" id="sheetSound"><span>🔊</span><span>الصوت</span><span class="sheet-val" id="sheetSoundVal">شغال</span></div>

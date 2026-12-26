@@ -54,6 +54,7 @@ function SFX(){ return B().SFX; }
 const R = {};
 
 R.fruits = function(){
+  if (!window.COMMERCE.hasAccess('fruits')) return B().lockedScreen('pack:learn');
   B().setTitle('الفواكه والخضار', true);
   const el = hh(`<div>
     <div class="hint" style="margin:0 0 12px">دوس على أي حاجة تسمع اسمها.</div>
@@ -64,10 +65,12 @@ R.fruits = function(){
     </div>
   </div>`);
   B().screen().appendChild(el);
+  B().gateSection(el, 'pack:learn');
   el.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',()=>{ SFX().tap(); speak(b.dataset.w); }));
 };
 
 R.body = function(){
+  if (!window.COMMERCE.hasAccess('body')) return B().lockedScreen('pack:learn');
   B().setTitle('جسم الإنسان', true);
   const el = hh(`<div>
     <div class="hint" style="margin:0 0 12px">أعرف جسمك: دوس على كل حاجة.</div>
@@ -79,12 +82,13 @@ R.body = function(){
     </div>
   </div>`);
   B().screen().appendChild(el);
+  B().gateSection(el, 'pack:learn');
   el.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',()=>{ SFX().tap(); speak(b.dataset.s); }));
 };
 
 R.manners = function(){
   const key = 'manners';
-  if (!window.COMMERCE.hasAccess(key)) return B().lockedScreen('pack:manners');
+  if (!window.COMMERCE.hasAccess('manners')) return B().lockedScreen('pack:learn');
   B().setTitle('الآداب والسلوك', true);
   const el = hh(`<div>
     <div class="hint" style="margin:0 0 12px">حاجات حلوة بنعملها كل يوم.</div>
@@ -95,6 +99,7 @@ R.manners = function(){
     </div>
   </div>`);
   B().screen().appendChild(el);
+  B().gateSection(el, 'pack:learn');
   el.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{
     SFX().tap(); speak(b.dataset.t + '. ' + b.dataset.s);
     b.classList.add('ok'); setTimeout(()=>b.classList.remove('ok'), 500);
@@ -102,12 +107,11 @@ R.manners = function(){
 };
 
 R.songs = function(){
-  if (!window.COMMERCE.hasAccess('songs')) return B().lockedScreen('pack:songs');
   B().setTitle('الأناشيد', true);
   const el = hh(`<div>
-    ${SONGS.map(s=>`<div class="card mt14" data-song="${s.id}">
+    ${SONGS.map((s,si)=>`<div class="card mt14" data-song="${s.id}">
       <div class="row" style="justify-content:space-between">
-        <div style="font-weight:900;font-size:19px">${s.emoji} ${esc(s.title)}</div>
+        <div style="font-weight:900;font-size:19px">${s.emoji} ${esc(s.title)}${si>=3 && !window.COMMERCE.hasAccess('songs') ? ` <span class="note">🔒 ${window.COMMERCE.priceLabel('pack:songs')}</span>`:''}</div>
         <button class="big-play" style="width:56px;height:56px;font-size:24px" data-play="${s.id}">🔊</button>
       </div>
       <div class="mt8" data-lines="${s.id}">
@@ -119,6 +123,7 @@ R.songs = function(){
   B().screen().appendChild(el);
   el.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',()=>{
     const s = SONGS.find(x=>x.id===b.dataset.play);
+    if (!window.COMMERCE.hasAccess('song:'+s.id)) return B().lockedScreen('pack:songs');
     const box = el.querySelector(`[data-lines="${s.id}"]`);
     const lines = Array.from(box.querySelectorAll('.song-line'));
     lines.forEach(l=>l.style.opacity = .35);
