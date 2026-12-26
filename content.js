@@ -65,7 +65,7 @@ R.fruits = function(){
     </div>
   </div>`);
   B().screen().appendChild(el);
-  B().gateSection(el, 'pack:learn');
+  B().gateSection(el, 'pack:learn', 'fruits');
   el.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',()=>{ SFX().tap(); speak(b.dataset.w); }));
 };
 
@@ -82,7 +82,7 @@ R.body = function(){
     </div>
   </div>`);
   B().screen().appendChild(el);
-  B().gateSection(el, 'pack:learn');
+  B().gateSection(el, 'pack:learn', 'body');
   el.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',()=>{ SFX().tap(); speak(b.dataset.s); }));
 };
 
@@ -99,7 +99,7 @@ R.manners = function(){
     </div>
   </div>`);
   B().screen().appendChild(el);
-  B().gateSection(el, 'pack:learn');
+  B().gateSection(el, 'pack:learn', 'manners');
   el.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{
     SFX().tap(); speak(b.dataset.t + '. ' + b.dataset.s);
     b.classList.add('ok'); setTimeout(()=>b.classList.remove('ok'), 500);
@@ -128,6 +128,26 @@ R.songs = function(){
     const lines = Array.from(box.querySelectorAll('.song-line'));
     lines.forEach(l=>l.style.opacity = .35);
     SFX().tap();
+    const gmap = (window.AUDIO_MAP && window.AUDIO_MAP.songs && window.AUDIO_MAP.songs[s.id]) || null;
+    if (gmap){
+      if (box._au && !box._au.paused){ box._au.pause(); b.textContent='🔊'; return; }
+      if (!box._au){
+        box._au = new Audio('audio/song-'+s.id+'.mp3');
+        window.__lastAudio = box._au;
+        box._au.preload = 'auto';
+        box._au.addEventListener('timeupdate', ()=>{
+          const t = box._au.currentTime; let idx = 0;
+          for (let i=0;i<gmap.length;i++) if (t >= gmap[i]-0.05) idx = i;
+          lines.forEach((l,i)=>l.style.opacity = i===idx ? 1 : .35);
+        });
+        box._au.addEventListener('ended', ()=>{ b.textContent='🔊'; });
+        box._au.addEventListener('error', ()=>{ b.textContent='⚠️'; });
+      }
+      b.textContent = '⏸';
+      box._au.currentTime = 0;
+      box._au.play().catch(()=>{ b.textContent='⚠️'; });
+      return;
+    }
     let i = 0;
     const next = () => {
       if (i >= s.lines.length) return;

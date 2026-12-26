@@ -208,21 +208,21 @@ const GAMES = [
 const TILES = [
   {id:'stories',  lb:'الحكايات',        ic:'stories',  cls:'t-teal',  go:'#/stories',  item:'pack:stories'},
   {id:'letters',  lb:'الحروف العربية',  ic:'letters',  cls:'t-sun',   go:'#/letters'},
-  {id:'numbers',  lb:'الأرقام',         ic:'numbers',  cls:'t-grape', go:'#/numbers',  item:'pack:learn'},
-  {id:'colors',   lb:'الألوان',         ic:'shapes',   cls:'t-coral', go:'#/colors',   item:'pack:learn'},
-  {id:'shapes',   lb:'الأشكال',         ic:'shapes',   cls:'t-grass', go:'#/shapes',   item:'pack:learn'},
-  {id:'animals',  lb:'الحيوانات',       ic:'animals',  cls:'t-sky',   go:'#/animals',  item:'pack:learn'},
-  {id:'fruits',   lb:'فواكه وخضار',     ic:'fruits',   cls:'t-grass', go:'#/fruits',   item:'pack:learn'},
-  {id:'body',     lb:'جسم الإنسان',     ic:'body',     cls:'t-sky',   go:'#/body',     item:'pack:learn'},
+  {id:'numbers',  lb:'الأرقام',         ic:'numbers',  cls:'t-grape', go:'#/numbers',  item:'numbers'},
+  {id:'colors',   lb:'الألوان',         ic:'shapes',   cls:'t-coral', go:'#/colors',   item:'colors'},
+  {id:'shapes',   lb:'الأشكال',         ic:'shapes',   cls:'t-grass', go:'#/shapes',   item:'shapes'},
+  {id:'animals',  lb:'الحيوانات',       ic:'animals',  cls:'t-sky',   go:'#/animals',  item:'animals'},
+  {id:'fruits',   lb:'فواكه وخضار',     ic:'fruits',   cls:'t-grass', go:'#/fruits',   item:'fruits'},
+  {id:'body',     lb:'جسم الإنسان',     ic:'body',     cls:'t-sky',   go:'#/body',     item:'body'},
   {id:'memory',   lb:'لعبة الذاكرة',    ic:'memory',   cls:'t-coral', go:'#/game/memory'},
   {id:'find',     lb:'الفرق والملاحظة', ic:'find',     cls:'t-sun',   go:'#/game/find', item:'game:find'},
-  {id:'puzzle',   lb:'بازل',            ic:'puzzle',   cls:'t-grape', go:'#/game/puzzle', item:'game:puzzle'},
-  {id:'action',   lb:'حركة وسرعة',      ic:'action',   cls:'t-teal',  go:'#/game/action', item:'game:action'},
+  {id:'puzzle',   lb:'بازل',            ic:'puzzle',   cls:'t-grape', go:'#/game/puzzle', item:'pack:games'},
+  {id:'action',   lb:'حركة وسرعة',      ic:'action',   cls:'t-teal',  go:'#/game/action', item:'pack:games'},
   {id:'songs',    lb:'أناشيد وأغاني',   ic:'songs',    cls:'t-sun',   go:'#/songs', item:'pack:songs'},
   {id:'personal', lb:'حكاية باسمك',     ic:'personal', cls:'t-grape', go:'#/personal', item:'pack:personal'},
   {id:'coloring', lb:'كتب التلوين',     ic:'coloring', cls:'t-coral', go:'#/coloring', item:'pack:coloring'},
   {id:'draw',     lb:'رسم حر',          ic:'draw',     cls:'t-teal',  go:'#/draw'},
-  {id:'manners',  lb:'آداب وسلوك',      ic:'manners',  cls:'t-grass', go:'#/manners', item:'pack:learn'},
+  {id:'manners',  lb:'آداب وسلوك',      ic:'manners',  cls:'t-grass', go:'#/manners', item:'manners'},
   {id:'wheel',    lb:'عجلة حظ',         ic:'rewards',  cls:'t-grape', go:'#/wheel'},
   {id:'gifts',    lb:'هدايا',           ic:'manners',  cls:'t-coral', go:'#/gifts'},
   {id:'rewards',  lb:'نجومي وجوائزي',   ic:'rewards',  cls:'t-sun',   go:'#/rewards'},
@@ -381,8 +381,30 @@ routes.story = function(id){
     else { stopSpeak(); confetti(); SFX.win(); toast('خلصت الحكاية! نجمة ⭐'); }
   });
   const playBtn = $('#play',wrap);
+  const tmap = (window.AUDIO_MAP && window.AUDIO_MAP.stories && window.AUDIO_MAP.stories[st.id]) || null;
+  let au = null;
+  function stopAudio(){ if (au){ try{ au.pause(); }catch(e){} } }
   playBtn.addEventListener('click', ()=>{
     SFX.tap();
+    if (tmap){
+      if (au && !au.paused){ stopAudio(); playBtn.textContent='🔊'; return; }
+      if (!au){
+        au = new Audio('audio/story-'+st.id+'.mp3');
+        window.__lastAudio = au;
+        au.preload = 'auto';
+        au.addEventListener('timeupdate', ()=>{
+          const t = au.currentTime; let idx = 0;
+          for (let i=0;i<tmap.length;i++) if (t >= tmap[i]-0.05) idx = i;
+          if (idx !== page){ page = idx; paint(false); }
+        });
+        au.addEventListener('ended', ()=>{ playBtn.textContent='🔊'; });
+        au.addEventListener('error', ()=>{ playBtn.textContent='⚠️'; audioHelpSheet(); });
+      }
+      playBtn.textContent = '⏸';
+      try{ au.currentTime = tmap[page] || 0; }catch(e){}
+      au.play().catch(()=>{ playBtn.textContent='⚠️'; audioHelpSheet(); });
+      return;
+    }
     const before = window.__bulbulSpoke||0;
     paint(true);
     playBtn.textContent = '⏳';
@@ -396,6 +418,10 @@ routes.story = function(id){
       } else setTimeout(()=>{ playBtn.textContent='🔊'; }, 1200);
     }, 1500);
   });
+  const _prev = $('#prev',wrap), _next = $('#next',wrap);
+  _prev.addEventListener('click', ()=>{ if (au) stopAudio(); playBtn.textContent='🔊'; });
+  _next.addEventListener('click', ()=>{ if (au) stopAudio(); playBtn.textContent='🔊'; });
+  window.addEventListener('hashchange', ()=>{ if (au) stopAudio(); }, {once:true});
   paint(true);
 };
 
@@ -406,10 +432,10 @@ routes.letters = function(){
   setTitle('الحروف', true);
   function paint(say){
     const L = LETTERS[i];
-    if (i >= 3 && !window.COMMERCE.hasAccess('pack:learn')){
+    if (i >= 3 && !window.COMMERCE.hasAccess('pack:learn') && !window.COMMERCE.hasAccess('letters')){
       $('#lwrap').innerHTML = `<div class="card center"><div style="font-size:44px">🔒</div>
-        <div style="font-weight:900;font-size:19px;margin:8px 0">باقي الحروف في باقة التعلّم</div>
-        <div class="muted">${window.COMMERCE.priceLabel('pack:learn')}</div>
+        <div style="font-weight:900;font-size:19px;margin:8px 0">باقي الحروف مقفولة</div>
+        <div class="muted">القسم لوحده ${window.COMMERCE.priceLabel('letters')} — أو باقة التعلّم كلها ${window.COMMERCE.priceLabel('pack:learn')}</div>
         <button class="btn wide mt14" data-go="#/store">شوف الباقة</button>
         <button class="btn ghost wide mt8" id="lback">رجوع لأول حرف</button></div>`;
       const lb = $('#lback'); if (lb) lb.onclick = ()=>{ i=0; paint(false); };
@@ -443,10 +469,10 @@ routes.numbers = function(){
   setTitle('الأرقام', true);
   function paint(say){
     const N = NUMBERS[i];
-    if (i >= 3 && !window.COMMERCE.hasAccess('pack:learn')){
+    if (i >= 3 && !window.COMMERCE.hasAccess('pack:learn') && !window.COMMERCE.hasAccess('numbers')){
       $('#nwrap').innerHTML = `<div class="card center"><div style="font-size:44px">🔒</div>
-        <div style="font-weight:900;font-size:19px;margin:8px 0">باقي الأرقام في باقة التعلّم</div>
-        <div class="muted">${window.COMMERCE.priceLabel('pack:learn')}</div>
+        <div style="font-weight:900;font-size:19px;margin:8px 0">باقي الأرقام مقفولة</div>
+        <div class="muted">القسم لوحده ${window.COMMERCE.priceLabel('numbers')} — أو باقة التعلّم كلها ${window.COMMERCE.priceLabel('pack:learn')}</div>
         <button class="btn wide mt14" data-go="#/store">شوف الباقة</button>
         <button class="btn ghost wide mt8" id="nback">رجوع لأول رقم</button></div>`;
       const nb = $('#nback'); if (nb) nb.onclick = ()=>{ i=0; paint(false); };
@@ -481,7 +507,7 @@ routes.colors = function(){
         <span class="g-ti">${esc(c.name)}</span></button>`).join('')}
     </div><div class="hint">دوس على اللون تسمع اسمه.</div></div>`);
   screen().appendChild(_cw);
-  gateSection(_cw, 'pack:learn');
+  gateSection(_cw, 'pack:learn', 'colors');
   $$('[data-color]').forEach(b=>b.addEventListener('click',()=>{ SFX.tap(); speak(b.dataset.color); }));
 };
 
@@ -507,7 +533,7 @@ routes.shapes = function(){
         <span style="width:70px;height:70px">${shapeSVG(s.key, palette[i%palette.length])}</span>
         <span class="g-ti">${esc(s.name)}</span></button>`).join('')}
     </div><div class="hint">دوس على الشكل تسمع اسمه.</div></div>`);
-  screen().appendChild(_sw); gateSection(_sw, 'pack:learn');
+  screen().appendChild(_sw); gateSection(_sw, 'pack:learn', 'shapes');
   $$('[data-shape]').forEach(b=>b.addEventListener('click',()=>{ SFX.tap(); speak(b.dataset.shape); }));
 };
 
@@ -519,7 +545,7 @@ routes.animals = function(){
         <span class="g-ic">${a.emoji}</span><span class="g-ti">${esc(a.name)}</span>
         <span class="g-sub">${esc(a.sound)}</span></button>`).join('')}
     </div><div class="hint">دوس على الحيوان تسمع اسمه وصوته.</div></div>`);
-  screen().appendChild(_aw); gateSection(_aw, 'pack:learn');
+  screen().appendChild(_aw); gateSection(_aw, 'pack:learn', 'animals');
   $$('[data-animal]').forEach(b=>b.addEventListener('click',()=>{ SFX.tap(); speak(b.dataset.animal+' بتقول '+b.dataset.sound); }));
 };
 
@@ -763,9 +789,10 @@ async function afterAuth(email, j){
 }
 
 /* ---------- شاشة مقفولة ---------- */
-function gateSection(root, packKey){
+function gateSection(root, packKey, sectionKey){
   try{
     if (!root || window.COMMERCE.hasAccess(packKey)) return;
+    if (sectionKey && window.COMMERCE.hasAccess(sectionKey)) return;
     const cards = [...root.querySelectorAll('.gcard')];
     cards.forEach((c,i)=>{
       if (i < 3) return;

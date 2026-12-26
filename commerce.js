@@ -37,6 +37,24 @@ const C = {
   enabled: true
 };
 
+function arNum0(n){ const d='٠١٢٣٤٥٦٧٨٩'; return String(n).split('').map(c=>d[+c]||c).join(''); }
+(function buildCatalog(){
+  try{
+    const paidStories = (window.STORIES||[]).filter(x=>!C.free.includes('story:'+x.id));
+    C.items = paidStories.map(x=>({id:'story:'+x.id, kind:'story', title:x.title, emoji:x.emoji||'📖', price:50}));
+    const SEC = [['letters','الحروف','🔤'],['numbers','الأرقام','🔢'],['colors','الألوان','🎨'],['shapes','الأشكال','🔷'],
+                 ['animals','الحيوانات','🐾'],['fruits','فواكه وخضروات','🍎'],['body','جسم الإنسان','🖐️'],
+                 ['manners','آداب وسلوك','🤝']];
+    SEC.forEach(([id,t,e])=>C.items.push({id, kind:'section', title:t, emoji:e, price:25}));
+    const pk = id => C.packs.find(p=>p.id===id);
+    if (pk('pack:stories')){ pk('pack:stories').unlocks = paidStories.map(x=>'story:'+x.id); pk('pack:stories').sub = arNum0(paidStories.length)+' حكاية (٣ مجانية)'; }
+    if (pk('pack:learn')){ pk('pack:learn').unlocks = SEC.map(x=>x[0]); pk('pack:learn').sub = '٨ أقسام تعلّم كاملة'; }
+    if (pk('pack:games')) pk('pack:games').sub = '٧ ألعاب زيادة (٣ مجانية)';
+    if (pk('pack:coloring')) pk('pack:coloring').sub = '٢٧ صفحة زيادة (٣ مجانية)';
+    if (pk('pack:songs')) pk('pack:songs').sub = '٩ أناشيد زيادة (٣ مجانية)';
+  }catch(e){}
+})();
+
 window.CATALOG = C;
 
 function B(){ return window.BULBUL; }
@@ -127,7 +145,8 @@ const R = {};
 
 R.store = function(){
   B().setTitle('المتجر', true);
-  const paid = C.items.filter(i=>!C.free.includes(i.id));
+  const paid = C.items.filter(i=>i.kind==='story' && !C.free.includes(i.id));
+  const secs = C.items.filter(i=>i.kind==='section');
   const el = hh(`<div>
     <h2 class="sec">باقات كاملة</h2>
     <div class="grid2">
@@ -142,6 +161,16 @@ R.store = function(){
     <h2 class="sec">حكايات واحدة واحدة</h2>
     <div class="card" style="padding:8px 14px">
       ${paid.map(i=>`<div class="p-row">
+        <span class="lbl">${i.emoji} ${esc(i.title)}</span>
+        <span class="row">
+          <span class="val" style="white-space:nowrap">${priceLabel(i.id)}</span>
+          <button class="btn sm" data-buy="${i.id}">${hasAccess(i.id)&&C.enabled?'مفتوحة':'اشترى'}</button>
+        </span>
+      </div>`).join('')}
+    </div>
+    <h2 class="sec">أقسام التعلّم — ٢٥ ج.م للقسم</h2>
+    <div class="card" style="padding:8px 14px">
+      ${secs.map(i=>`<div class="p-row">
         <span class="lbl">${i.emoji} ${esc(i.title)}</span>
         <span class="row">
           <span class="val" style="white-space:nowrap">${priceLabel(i.id)}</span>
