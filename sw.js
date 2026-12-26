@@ -1,4 +1,4 @@
-const CACHE = 'abset-v14';
+const CACHE = 'abset-v15';
 const ASSETS = [
   './',
   './index.html',
