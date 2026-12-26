@@ -1,4 +1,4 @@
-const CACHE = 'abset-v10';
+const CACHE = 'abset-v11';
 const ASSETS = [
   './',
   './index.html',
@@ -27,6 +27,7 @@ const ASSETS = [
   './animal-bee.mp3',
   './animal-duck.mp3',
   './animal-frog.mp3',
+  './animal-lion.mp3',
   './animal-bird.mp3',
   './animal-cat.mp3',
   './animal-cow.mp3',
