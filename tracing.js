@@ -15,12 +15,12 @@ let done = {};
 function drawGuide(ctx, letter){
   ctx.clearRect(0,0,720,720);
   ctx.save();
-  ctx.fillStyle = '#F6EBDD';
+  ctx.fillStyle = '#E9D6BE';
   ctx.font = '700 470px "Amiri","Noto Naskh Arabic","Arial",sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(letter, 360, 380);
-  ctx.strokeStyle = '#E2D0BB';
+  ctx.strokeStyle = '#D9C2A4';
   ctx.lineWidth = 3;
   ctx.setLineDash([10,10]);
   ctx.strokeText(letter, 360, 380);
@@ -44,11 +44,11 @@ window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, {
     B().setTitle('اكتب الحرف', true);
     const el = hh(`<div>
       <div class="hint" style="margin:0 0 10px">امشي بإيدك على الحرف، وشوفه بيلمع.</div>
-      <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:10px" id="trLetters">
-        ${LETTERS.map(l=>`<button class="btn sm ${l===cur?'':'ghost'}" data-l="${l}" style="min-width:44px">${l}</button>`).join('')}
+      <div class="row" style="gap:6px;flex-wrap:nowrap;overflow-x:auto;margin-bottom:8px;padding-bottom:4px" id="trLetters">
+        ${LETTERS.map(l=>`<button class="btn sm ${l===cur?'':'ghost'}" data-l="${l}" style="min-width:40px;padding:6px 8px">${l}</button>`).join('')}
       </div>
       <div class="card" style="padding:10px">
-        <canvas id="trcv" width="720" height="720" style="width:100%;height:auto;border-radius:18px;background:#fff;touch-action:none;box-shadow:inset 0 0 0 2px #F0E3D4"></canvas>
+        <canvas id="trcv" width="720" height="720" style="width:100%;max-width:min(100%,52vh);height:auto;display:block;margin:0 auto;border-radius:18px;background:#fff;touch-action:none;box-shadow:inset 0 0 0 2px #F0E3D4"></canvas>
       </div>
       <div class="row mt8" style="justify-content:center;gap:8px">
         <button class="btn sm ghost" data-act="clear">امسح</button>
