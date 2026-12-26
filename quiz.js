@@ -90,6 +90,12 @@ function playSound(file){
 window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, {
   quiz: function(){
     B().setTitle('أسئلة وألعاب', true);
+    if(!document.getElementById('qzStyle')){
+      const st = document.createElement('style');
+      st.id = 'qzStyle';
+      st.textContent = '.gcard .tile-badge{position:static;display:inline-block;margin-top:6px;font-size:12px}';
+      document.head.appendChild(st);
+    }
     const S = B().S;
     S.quiz = S.quiz || {best:{}};
     const el = hh(`<div>
