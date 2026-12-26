@@ -71,7 +71,7 @@ window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, {
         <button class="btn sm ghost" data-act="clear">امسح</button>
         <button class="btn sm" data-act="next">اللي بعده</button>
       </div>
-      <div id="trAnimal" class="card center" style="padding:10px;margin-top:8px;display:none"></div>
+      <div id="trAnimal" class="card center" style="padding:10px;margin-top:8px;margin-bottom:90px;display:none"></div>
       <div id="trPraise" class="center" style="display:none;margin-top:10px;font-size:21px;font-weight:900;color:#2BB3A3"></div>
     </div>`);
     B().screen().appendChild(el);
