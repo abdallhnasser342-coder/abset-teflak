@@ -84,7 +84,7 @@ function coverCanvas(tpl, name, gender){
       ctx.fillText('حكاية باسم ' + (name||'حبيبي'), W/2, 1010);
       ctx.font = '800 34px system-ui, sans-serif';
       ctx.fillStyle = '#E85C3B';
-      ctx.fillText('بُلبُل', W/2, 1100);
+      ctx.fillText('ابسط طفلك', W/2, 1100);
       resolve(cv);
     };
     img.onerror = ()=> resolve(cv);
@@ -101,7 +101,7 @@ R.personal = function(){
   const el = hh(`<div>
     <div class="card">
       <div style="font-weight:900;font-size:19px">حكاية فيها اسم طفلك</div>
-      <div class="note">اكتب الاسم، اختار ولد ولا بنت، وبُلبُل هيحكي الحكاية بالاسم.</div>
+      <div class="note">اكتب الاسم، اختار ولد ولا بنت، وابسط طفلك هيحكاها بالاسم.</div>
       <input class="input mt14" id="pn" maxlength="14" placeholder="اسم الطفل" value="${esc(s.child.name||'')}">
       <div class="chip-row" id="pg">
         <button class="chip ${s.child.gender!=='girl'?'on':''}" data-g="boy">ولد</button>
@@ -113,7 +113,7 @@ R.personal = function(){
       <span class="g-ic">${t.emoji}</span>
       <span style="flex:1">
         <span class="g-ti" style="display:block">${esc(sub(t.title, s.child.name || 'حبيبي', s.child.gender||'boy'))}</span>
-        <span class="g-sub">${t.pages.length} صفحات · بصوت بُلبُل</span>
+        <span class="g-sub">${t.pages.length} صفحات · بصوت ابسط طفلك</span>
       </span>
       <span style="font-size:22px">‹</span>
     </button>`).join('')}
@@ -170,7 +170,7 @@ R.personalBook = function(rest){
     cv.toBlob(async (blob)=>{
       const file = new File([blob], 'bulbul-cover.png', {type:'image/png'});
       if (navigator.canShare && navigator.canShare({files:[file]})){
-        try { await navigator.share({ files:[file], title: sub(tpl.title,name,gender), text:'حكاية من بُلبُل' }); return; } catch(e){}
+        try { await navigator.share({ files:[file], title: sub(tpl.title,name,gender), text:'حكاية من ابسط طفلك' }); return; } catch(e){}
       }
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a'); a.href = url; a.download = 'bulbul-cover.png'; a.click();

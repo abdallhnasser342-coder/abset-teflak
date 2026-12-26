@@ -74,6 +74,7 @@ function hasAccess(contentKey){
   const s = S();
   if (s.allAccessUntil && new Date(s.allAccessUntil) > new Date()) return true;
   if (C.free.includes(contentKey)) return true;
+  if ((s.freeGrants||[]).includes(contentKey)) return true;
   const own = ownedIds();
   if (own.includes(contentKey)) return true;
   for (const p of C.packs) if (own.includes(p.id) && p.unlocks.includes(contentKey)) return true;

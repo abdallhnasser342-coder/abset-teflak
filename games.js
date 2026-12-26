@@ -291,5 +291,7 @@ function action(host, api){
   api.speak('دوس على البلالين');
 }
 
-return { memory, count, find, letter, sort, puzzle, action };
+const API = { memory, count, find, letter, sort, puzzle, action };
+window.GAME_IMPL = API;
+return API;
 })();

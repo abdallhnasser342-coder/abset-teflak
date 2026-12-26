@@ -3,7 +3,7 @@
 'use strict';
 
 const CONFIG = {
-  APP_NAME: 'بُلبُل',
+  APP_NAME: 'ابسط طفلك',
   SUPABASE_URL: 'https://vkwkrmvnfskxltvidrut.supabase.co',
   SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZrd2tybXZuZnNreGx0dmlkcnV0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4OTI2ODAsImV4cCI6MjExMzQ2ODY4MH0.cirxfWT5PLn1pJKi1qkuNTvvVuysiEGvWZn14yx5knU',
   VERSION: '1.0.0'
@@ -140,9 +140,11 @@ function parseHash(){
   return {name: raw.slice(0,i), rest: raw.slice(i+1)};
 }
 
+const ADULT_ROUTES = ['gate','parent','settings','account','admin','store','wallet','buy','pay'];
 function render(){
   const {name, rest} = parseHash();
   stopSpeak();
+  if (timeUp() && !ADULT_ROUTES.includes(name)){ syncChrome('timeup'); timeUpScreen(); return; }
   const fn = routes[name] || routes.home;
   screen().className = 'screen' + (['game','story','personal-book'].includes(name) ? ' pad0' : '');
   screen().innerHTML='';
@@ -163,6 +165,9 @@ const GAMES = [
   {id:'count',  title:'نعدّ مع بعض', emoji:'🔢', sub:'كام واحدة؟'},
   {id:'find',   title:'ابحث عن المختلف', emoji:'🔍', sub:'مين مش زي الباقي؟'},
   {id:'action', title:'بلالين وحركة', emoji:'🎈', sub:'فرقع بسرعة'},
+  {id:'tapcount', title:'عدّ واضغط', emoji:'👆', sub:'دوس وعدّ'},
+  {id:'biggest', title:'مين الأكبر', emoji:'📏', sub:'قارن بينهم'},
+  {id:'pattern', title:'كمّل السلسلة', emoji:'➡️', sub:'إيه اللي بعد كده؟'},
   {id:'letter', title:'حرف وصورة', emoji:'🔤', sub:'نبدأ بأي حرف؟', item:'pack:games'},
   {id:'sort',   title:'ألوان وأشكال', emoji:'🎨', sub:'حط كل حاجة مكانها', item:'pack:games'},
   {id:'puzzle', title:'ركّب الصورة', emoji:'🧩', sub:'٤ قطع', item:'pack:games'}
@@ -186,14 +191,16 @@ const TILES = [
   {id:'coloring', lb:'كتب التلوين',     ic:'coloring', cls:'t-coral', go:'#/coloring', item:'pack:coloring'},
   {id:'draw',     lb:'رسم حر',          ic:'draw',     cls:'t-teal',  go:'#/draw'},
   {id:'manners',  lb:'آداب وسلوك',      ic:'manners',  cls:'t-grass', go:'#/manners', item:'pack:manners'},
+  {id:'wheel',    lb:'عجلة حظ',         ic:'rewards',  cls:'t-grape', go:'#/wheel'},
+  {id:'gifts',    lb:'هدايا',           ic:'manners',  cls:'t-coral', go:'#/gifts'},
   {id:'rewards',  lb:'نجومي وجوائزي',   ic:'rewards',  cls:'t-sun',   go:'#/rewards'},
   {id:'store',    lb:'المتجر (للماما)', ic:'store',    cls:'t-sky',   go:'#/store', parent:true}
 ];
 
 const ORDER = {
-  young: ['stories','songs','colors','animals','memory','draw','shapes','numbers','fruits','body','action','find','letters','manners','coloring','puzzle','personal','rewards','store'],
-  mid:   ['stories','letters','numbers','colors','shapes','animals','memory','find','action','fruits','body','songs','coloring','draw','puzzle','manners','personal','rewards','store'],
-  old:   ['letters','numbers','puzzle','find','memory','action','manners','body','fruits','stories','coloring','draw','shapes','colors','animals','songs','personal','rewards','store']
+  young: ['stories','songs','colors','animals','memory','draw','shapes','numbers','fruits','body','action','find','letters','manners','coloring','puzzle','personal','wheel','gifts','rewards','store'],
+  mid:   ['stories','letters','numbers','colors','shapes','animals','memory','find','action','fruits','body','songs','coloring','draw','puzzle','manners','personal','wheel','gifts','rewards','store'],
+  old:   ['letters','numbers','puzzle','find','memory','action','manners','body','fruits','stories','coloring','draw','shapes','colors','animals','songs','personal','wheel','gifts','rewards','store']
 };
 function tilesForAge(age){
   const order = age<=3 ? ORDER.young : (age>=6 ? ORDER.old : ORDER.mid);
@@ -209,11 +216,14 @@ routes.home = function(){
     <div class="hero">
       <div class="hero-art">${ART.mascot()}</div>
       <div class="hero-txt">
-        <div class="hero-hi">أهلاً بيك في بُلبُل</div>
+        <div class="hero-hi">أهلاً بيك في ابسط طفلك</div>
         <div class="hero-name">${esc(nm ? 'إزيك يا '+nm+'!' : 'إزيك يا بطل!')}</div>
         <div class="hero-sub">${S.stars ? 'عندك '+arNum(S.stars)+' نجمة ⭐' : 'نلعب ونكسب نجوم؟'}</div>
       </div>
     </div>
+    <button class="btn wide" data-go="#/library" data-test="library" style="background:#8B7BD8;box-shadow:0 5px 0 #6F5EC4;margin-bottom:12px">
+      📚 المكتبة — كل الحكايات والألعاب
+    </button>
     <div class="tiles">
       ${list.map(t=>`<button class="tile ${t.cls}" data-go="${t.go}" data-test="tile-${t.id}">
         <span class="tile-ic">${ART.tile(t.ic)}</span>
@@ -221,7 +231,7 @@ routes.home = function(){
         ${t.item && !window.COMMERCE.hasAccess(t.item) ? `<span class="tile-badge">🔒 ${window.COMMERCE.priceLabel(t.item)}</span>`:''}
       </button>`).join('')}
     </div>
-    <div class="note center mt14">كل حاجة في مكانها — ١٩ قسم للطفل، والمتجر ورا بوابة الماما.</div>
+    <div class="note center mt14">كل حاجة في مكانها — كل قسم لوحده، والمتجر ورا بوابة الماما.</div>
   </div>`);
   screen().appendChild(el);
   setTitle('');
@@ -453,7 +463,7 @@ routes.rewards = function(){
       <div class="star-count"><span>⭐</span><span data-test="stars">${arNum(S.stars)}</span></div>
       <div class="muted">${next===null?'جمعت كل الستيكرات! 🎉':'فاضل '+arNum(Math.max(0,next-S.stars))+' نجمة وتاخد ستيكر جديد'}</div>
       <div class="pbar mt8"><i style="width:${pct}%"></i></div>
-      <div class="note mt8">خلصت ${arNum(pct)}٪ من بُلبُل</div>
+      <div class="note mt8">خلصت ${arNum(pct)}٪ من ابسط طفلك</div>
     </div>
     <h2 class="sec">الستيكرات</h2>
     <div class="sticker-grid">
@@ -475,12 +485,13 @@ let gateAnswer=null, gateTyped='';
 routes.gate = function(){
   const a = 5+Math.floor(Math.random()*9), b = 3+Math.floor(Math.random()*9);
   gateAnswer = a+b; gateTyped='';
+  const pin = S.settings.gatePin || null;
   setTitle('للماما وبابا', true);
   screen().appendChild(h(`<div class="gate-wrap">
     <div style="font-size:52px">🔒</div>
     <div style="font-weight:900;font-size:20px">ده الجزء بتاع الكبار</div>
-    <div class="muted">حلّ المسألة عشان تدخل</div>
-    <div class="gate-q">${arNum(a)} + ${arNum(b)} = ؟</div>
+    <div class="muted">${pin?'اكتب الرقم السري':'حلّ المسألة عشان تدخل'}</div>
+    <div class="gate-q">${pin?'••••':arNum(a)+' + '+arNum(b)+' = ؟'}</div>
     <div class="gate-display" id="gdisp" data-test="gate-display"></div>
     <div class="keypad">
       ${['١','٢','٣','٤','٥','٦','٧','٨','٩','مسح','٠','دخول'].map(k=>`<button class="key" data-k="${k}">${k}</button>`).join('')}
@@ -493,8 +504,10 @@ routes.gate = function(){
     const k=btn.dataset.k;
     if (k==='مسح'){ gateTyped=''; paint(); return; }
     if (k==='دخول'){
-      const val = parseInt(gateTyped.split('').map(d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).join(''),10);
-      if (val===gateAnswer){ SFX.ok(); gateOk=true; const nx=gateNext; gateNext='#/parent'; go(nx); }
+      const typed = gateTyped.split('').map(d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).join('');
+      const val = parseInt(typed,10);
+      const ok = S.settings.gatePin ? (typed === S.settings.gatePin) : (val === gateAnswer);
+      if (ok){ SFX.ok(); gateOk=true; const nx=gateNext; gateNext='#/parent'; go(nx); }
       else { SFX.no(); gateTyped=''; paint(); toast('مش صح، جرّب تاني'); }
       return;
     }
@@ -530,7 +543,7 @@ routes.parent = function(){
       <h3>الحساب والمحفظة</h3>
       <div class="p-row"><span class="lbl">الحساب</span><span class="val">${S.account?esc(S.account.email):'مش مسجل'}</span></div>
       <div class="p-row"><span class="lbl">الكريدت</span><span class="val">${arNum(C.credits())}</span></div>
-      <div class="p-row"><span class="lbl">بُلبُل الكامل</span><span class="val">${S.allAccessUntil&&new Date(S.allAccessUntil)>new Date()?'مفتوح':'لأ'}</span></div>
+      <div class="p-row"><span class="lbl">ابسط طفلك الكامل</span><span class="val">${S.allAccessUntil&&new Date(S.allAccessUntil)>new Date()?'مفتوح':'لأ'}</span></div>
       <div class="row mt8">
         <button class="btn ghost sm" data-go="#/account">الحساب</button>
         <button class="btn ghost sm" data-go="#/wallet">المحفظة</button>
@@ -556,7 +569,7 @@ routes.parent = function(){
       <div class="p-row"><span class="lbl">بيانات الطفل</span><span class="val">على الجهاز بس</span></div>
       <button class="btn ghost sm mt8" data-act="reset">امسح بيانات الطفل</button>
       <div class="disclaimer">
-        بُلبُل تطبيق ألعاب وحكايات للأطفال. مش بيقدّم أي نصيحة طبية أو تشخيص أو جرعات دواء.
+        ابسط طفلك تطبيق ألعاب وحكايات للأطفال. مش بيقدّم أي نصيحة طبية أو تشخيص أو جرعات دواء.
         لو عندك أي قلق على صحة طفلك، كلّم طبيبك. الصوت بيستخدم محرك القراءة الموجود في جهازك.
       </div>
     </div>
@@ -683,7 +696,7 @@ function lockedScreen(itemId){
   setTitle('مقفول', true);
   screen().appendChild(h(`<div class="center" style="padding-top:26px">
     <div style="font-size:64px">🔒</div>
-    <h2 style="margin:8px 0 4px">ده في بُلبُل الكامل</h2>
+    <h2 style="margin:8px 0 4px">ده في ابسط طفلك الكامل</h2>
     <div class="muted">${esc(C.priceLabel(itemId)||'')}</div>
     <button class="btn wide mt20" data-go="#/buy/${itemId}">اعرف التفاصيل</button>
     <button class="btn ghost wide mt8" data-go="#/store">المتجر</button>
@@ -697,6 +710,36 @@ document.addEventListener('click',(e)=>{
   if (g){ SFX.tap(); go(g.dataset.go); }
 });
 $('#backBtn').addEventListener('click',()=>{ stopSpeak(); back(); });
+function openSheet(){
+  const sh = $('#sheet');
+  sh.hidden = false;
+  const st = S.settings;
+  $('#sheetSoundVal').textContent = st.sound ? 'شغال' : 'مقفول';
+  $('#sheetScaleVal').textContent = (st.textScale===0.9?'صغير':st.textScale===1.15?'كبير':'عادي');
+  $('#sheetVer').textContent = CONFIG.VERSION;
+}
+function closeSheet(){ const sh=$('#sheet'); if (sh) sh.hidden = true; }
+window.addEventListener('hashchange', closeSheet);
+const moreBtn = $('#moreBtn');
+if (moreBtn) moreBtn.addEventListener('click', openSheet);
+document.addEventListener('click', (e)=>{
+  if (e.target.closest('[data-sheet-close]')) closeSheet();
+  const r = e.target.closest('.sheet-row[data-go]');
+  if (r) closeSheet();
+  if (e.target.closest('#sheetSound')){
+    S.settings.sound = !S.settings.sound; save();
+    $('#soundBtn').textContent = S.settings.sound?'🔊':'🔇';
+    $('#sheetSoundVal').textContent = S.settings.sound?'شغال':'مقفول';
+    if (!S.settings.sound) stopSpeak(); else SFX.ok();
+  }
+  if (e.target.closest('#sheetScale')){
+    const cur = S.settings.textScale||1;
+    S.settings.textScale = cur===1 ? 1.15 : (cur===1.15 ? 0.9 : 1);
+    save(); applyTextScale();
+    $('#sheetScaleVal').textContent = (S.settings.textScale===0.9?'صغير':S.settings.textScale===1.15?'كبير':'عادي');
+  }
+});
+
 $('#soundBtn').addEventListener('click',()=>{
   S.settings.sound=!S.settings.sound; save();
   $('#soundBtn').textContent = S.settings.sound?'🔊':'🔇';
@@ -715,18 +758,52 @@ routes.coloring = function(rest){ if (rest) return routes.coloringPage(rest); re
 routes['personal-book'] = function(rest){ return routes.personalBook(rest); };
 routes.game = routes.game;
 
+/* ---------- وقت اللعب ---------- */
+function todayKey(){ const d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function usedMinutes(){
+  const u = S.settings.usage;
+  if (!u || u.date !== todayKey()) return 0;
+  return u.minutes || 0;
+}
+function timeUp(){ const lim = S.settings.dailyLimit||0; return lim>0 && usedMinutes() >= lim; }
+setInterval(()=>{
+  if (document.hidden) return;
+  const u = S.settings.usage;
+  if (!u || u.date !== todayKey()) S.settings.usage = { date: todayKey(), minutes: 0 };
+  S.settings.usage.minutes = (S.settings.usage.minutes||0) + 0.5;
+  save();
+}, 30000);
+
+function timeUpScreen(){
+  setTitle('', false);
+  $('#topbar').style.visibility='hidden';
+  screen().innerHTML = `<div class="gate-wrap">
+    <div style="font-size:64px">🌙</div>
+    <h2 style="margin:6px 0 2px">خلص وقت النهاردة</h2>
+    <div class="muted" style="max-width:280px">لعبنا كتير وحلو! دلوقتي نرتاح، وبكرة نرجع نلعب تاني.</div>
+    <div style="font-size:52px;margin-top:10px">😴</div>
+    <button class="btn ghost sm mt14" data-go="#/gate">للماما</button>
+  </div>`;
+}
+
+function applyTextScale(){
+  const v = (S.settings && S.settings.textScale) || 1;
+  document.body.style.zoom = v;
+}
+
 /* ---------- التهيئة ---------- */
 window.BULBUL = {
   get S(){ return S; }, set S(v){ S=v; }, save, speak, speakChain, stopSpeak, toast, go, render, back,
-  SFX, arNum, esc, $, $$, h, screen, setTitle, CONFIG, addStar, confetti, lockedScreen, api, gateOk
+  SFX, arNum, esc, $, $$, h, screen, setTitle, CONFIG, addStar, confetti, lockedScreen, api,
+  get gateOk(){ return gateOk; }, set gateNext(v){ gateNext=v; }, applyTextScale
 };
-window.BULBUL.gate = ()=>{ gateOk = true; };
 
 if ('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
 
 (async function boot(){
   if (CONFIG.SUPABASE_URL && window.COMMERCE){ try { await window.COMMERCE.loadConfig(); } catch(e){} }
   if (S.account && S.account.token && window.COMMERCE){ try { await window.COMMERCE.refreshAccount(); } catch(e){} }
+  applyTextScale();
   if (!S.settings.onboarded){ askChild(); }
   else { if (!location.hash) location.hash='#/'; render(); }
 })();

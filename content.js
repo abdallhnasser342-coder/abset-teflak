@@ -114,7 +114,7 @@ R.songs = function(){
         ${s.lines.map((l,i)=>`<div class="song-line" data-i="${i}" style="font-size:19px;font-weight:800;padding:4px 0;opacity:.55">${esc(l)}</div>`).join('')}
       </div>
     </div>`).join('')}
-    <div class="note center mt14">كل الأناشيد كلمات أصلية لبُلبُل، وبتتقرا بصوت الجهاز.</div>
+    <div class="note center mt14">كل الأناشيد كلمات أصلية لابسط طفلك، وبتتقرا بصوت الجهاز.</div>
   </div>`);
   B().screen().appendChild(el);
   el.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',()=>{
@@ -136,6 +136,7 @@ R.songs = function(){
   }));
 };
 
+window.SONGS = SONGS;
 window.EXTRA_ROUTES = Object.assign(window.EXTRA_ROUTES||{}, R);
 window.CONTENT = { FRUITS, BODY, MANNERS, SONGS };
 })();

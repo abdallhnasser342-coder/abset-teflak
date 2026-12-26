@@ -1,15 +1,19 @@
-const CACHE = 'bulbul-v2';
+const CACHE = 'abset-v2';
 const ASSETS = [
   './',
   './index.html',
   './app.css',
   './data.js',
   './art.js',
+  './stories2.js',
+  './stories3.js',
   './games.js',
   './commerce.js',
   './content.js',
   './creative.js',
   './personal.js',
+  './extras.js',
+  './wheelgifts.js',
   './app.js',
   './manifest.webmanifest',
   './icon-192.png',

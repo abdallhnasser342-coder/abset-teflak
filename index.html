@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>بُلبُل — ألعاب وحكايات للأطفال</title>
-<meta name="description" content="بُلبُل: ألعاب وحكايات وأنشطة تعليمية للأطفال من ٢ إلى ٧ سنين، بالعربي المصري.">
+<title>ابسط طفلك — ألعاب وحكايات للأطفال</title>
+<meta name="description" content="ابسط طفلك: ألعاب وحكايات وأنشطة تعليمية للأطفال من ٢ إلى ٧ سنين، بالعربي المصري.">
 <meta name="theme-color" content="#FFF6EA">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="بُلبُل">
+<meta name="apple-mobile-web-app-title" content="ابسط طفلك">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -21,6 +21,7 @@
     <button id="backBtn" class="icon-btn" aria-label="رجوع" hidden>→</button>
     <div id="topTitle" class="top-title"></div>
     <button id="soundBtn" class="icon-btn" aria-label="الصوت">🔊</button>
+    <button id="moreBtn" class="icon-btn" aria-label="المزيد" data-test="more">⋮</button>
   </header>
 
   <main id="screen" class="screen" aria-live="polite"></main>
@@ -32,16 +33,39 @@
   </nav>
 </div>
 
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-bg" data-sheet-close></div>
+  <div class="sheet-panel">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title">المزيد</div>
+    <button class="sheet-row" data-go="#/library"><span>📚</span><span>المكتبة</span></button>
+    <button class="sheet-row" data-go="#/wheel"><span>🎡</span><span>عجلة حظ</span></button>
+    <button class="sheet-row" data-go="#/gifts"><span>🎁</span><span>هدايا</span></button>
+    <button class="sheet-row" data-go="#/rewards"><span>⭐</span><span>نجومي وجوائزي</span></button>
+    <button class="sheet-row" data-go="#/settings"><span>⚙️</span><span>الإعدادات</span></button>
+    <button class="sheet-row" data-go="#/parent"><span>👩‍👦</span><span>للماما وبابا</span></button>
+    <div class="sheet-sep"></div>
+    <div class="sheet-row" id="sheetSound"><span>🔊</span><span>الصوت</span><span class="sheet-val" id="sheetSoundVal">شغال</span></div>
+    <div class="sheet-row" id="sheetScale"><span>🔠</span><span>حجم الخط</span><span class="sheet-val" id="sheetScaleVal">عادي</span></div>
+    <div class="sheet-sep"></div>
+    <div class="sheet-about">ابسط طفلك — الإصدار <span id="sheetVer"></span><br>محتوى أصلي بالكامل · بدون إعلانات · بيانات الطفل على الجهاز</div>
+    <button class="btn ghost wide mt8" data-sheet-close>إغلاق</button>
+  </div>
+</div>
 <div id="toast" class="toast" hidden></div>
 <div id="confetti" class="confetti" aria-hidden="true"></div>
 
 <script src="data.js"></script>
 <script src="art.js"></script>
+<script src="stories2.js"></script>
+<script src="stories3.js"></script>
 <script src="games.js"></script>
 <script src="commerce.js"></script>
 <script src="content.js"></script>
 <script src="creative.js"></script>
 <script src="personal.js"></script>
+<script src="extras.js"></script>
+<script src="wheelgifts.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -214,6 +214,82 @@ const ART = (() => {
     <path d="M50 44 v-22" stroke="#8D5A38" stroke-width="3"/>
     <path d="M50 24 l16 6 l-16 6 z" fill="#EF5B5B"/>`;
 
+  CH.rabbit = () => `
+    <ellipse cx="50" cy="74" rx="24" ry="22" fill="#F5F0E6"/>
+    <ellipse cx="50" cy="46" rx="20" ry="18" fill="#F5F0E6"/>
+    <ellipse cx="40" cy="16" rx="6" ry="18" fill="#F5F0E6"/><ellipse cx="60" cy="16" rx="6" ry="18" fill="#F5F0E6"/>
+    <ellipse cx="40" cy="16" rx="3" ry="12" fill="#FFC6D3"/><ellipse cx="60" cy="16" rx="3" ry="12" fill="#FFC6D3"/>
+    ${eye(43,44)}${eye(57,44)}<ellipse cx="50" cy="52" rx="3.4" ry="2.6" fill="#E88A9B"/>
+    ${smile(50,55,4)}${blush(34,50)}${blush(66,50)}`;
+
+  CH.turtle = () => `
+    <ellipse cx="50" cy="62" rx="34" ry="24" fill="#6FCF7A"/>
+    <path d="M18 62 q32 -34 64 0 z" fill="#4CB45B"/>
+    <circle cx="80" cy="60" r="12" fill="#8FD99A"/>
+    ${eye(84,57,2.4)}${smile(82,65,3)}
+    <rect x="26" y="82" width="9" height="10" rx="4" fill="#4CB45B"/>
+    <rect x="62" y="82" width="9" height="10" rx="4" fill="#4CB45B"/>`;
+
+  CH.mouse = () => `
+    <ellipse cx="50" cy="70" rx="20" ry="18" fill="#C9C2CE"/>
+    <circle cx="50" cy="48" r="16" fill="#C9C2CE"/>
+    <circle cx="36" cy="34" r="9" fill="#C9C2CE"/><circle cx="64" cy="34" r="9" fill="#C9C2CE"/>
+    <circle cx="36" cy="34" r="4.5" fill="#FFC6D3"/><circle cx="64" cy="34" r="4.5" fill="#FFC6D3"/>
+    ${eye(44,46,2.6)}${eye(56,46,2.6)}<circle cx="50" cy="52" r="2.8" fill="#E88A9B"/>
+    <path d="M50 55 q-6 6 -10 1 M50 55 q6 6 10 1" stroke="${C.ink}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M30 66 q-16 2 -14 12" stroke="#C9C2CE" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+
+  CH.lion = () => `
+    <circle cx="50" cy="48" r="30" fill="#E9AE2A"/>
+    ${[...Array(10)].map((_,i)=>{const a=i*Math.PI/5;return `<circle cx="${50+30*Math.cos(a)}" cy="${48+30*Math.sin(a)}" r="9" fill="#E9AE2A"/>`}).join('')}
+    <circle cx="50" cy="48" r="21" fill="#F7C65A"/>
+    ${eye(43,44)}${eye(57,44)}<path d="M50 52 l-4 4 h8 z" fill="#B5794F"/>
+    ${smile(50,58,4)}${blush(33,54)}${blush(67,54)}`;
+
+  CH.sheep = () => `
+    <circle cx="36" cy="52" r="15" fill="#FFFFFF"/><circle cx="64" cy="52" r="15" fill="#FFFFFF"/>
+    <circle cx="50" cy="44" r="16" fill="#FFFFFF"/>
+    <ellipse cx="50" cy="74" rx="26" ry="18" fill="#FFFFFF"/>
+    <ellipse cx="50" cy="52" rx="12" ry="10" fill="#F7D3B3"/>
+    ${eye(44,50,2.6)}${eye(56,50,2.6)}<ellipse cx="50" cy="57" rx="3" ry="2.4" fill="${C.ink}"/>
+    ${smile(50,62,3.5)}
+    <path d="M32 88 v6 M46 90 v4 M58 90 v4 M68 88 v6" stroke="#8D5A38" stroke-width="4" stroke-linecap="round"/>`;
+
+  CH.frog = () => `
+    <ellipse cx="50" cy="66" rx="28" ry="22" fill="#6FCF7A"/>
+    <circle cx="36" cy="40" r="13" fill="#6FCF7A"/><circle cx="64" cy="40" r="13" fill="#6FCF7A"/>
+    <circle cx="36" cy="38" r="7" fill="#FFFFFF"/><circle cx="64" cy="38" r="7" fill="#FFFFFF"/>
+    ${eye(36,38,3)}${eye(64,38,3)}
+    ${smile(50,64,8)}${blush(28,58)}${blush(72,58)}
+    <path d="M24 84 q-6 6 -2 10 M76 84 q6 6 2 10" stroke="#4CB45B" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+
+  CH.bee = () => `
+    <ellipse cx="50" cy="58" rx="22" ry="17" fill="${C.sun}"/>
+    <path d="M38 44 v28 M50 42 v32 M62 44 v28" stroke="${C.ink}" stroke-width="4" opacity=".8"/>
+    <circle cx="74" cy="52" r="11" fill="${C.ink}"/>
+    ${eye(77,50,2.4)}
+    <path d="M74 41 q6 -10 12 -10 M74 63 q6 10 12 10" stroke="${C.ink}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="44" cy="36" rx="14" ry="9" fill="#FFFFFF" opacity=".85" transform="rotate(-20 44 36)"/>
+    <ellipse cx="58" cy="34" rx="14" ry="9" fill="#FFFFFF" opacity=".85" transform="rotate(20 58 34)"/>`;
+
+  CH.monkey = () => `
+    <ellipse cx="50" cy="70" rx="20" ry="19" fill="#B5794F"/>
+    <circle cx="50" cy="46" r="18" fill="#B5794F"/>
+    <circle cx="31" cy="40" r="9" fill="#B5794F"/><circle cx="69" cy="40" r="9" fill="#B5794F"/>
+    <circle cx="31" cy="40" r="5" fill="#F7D3B3"/><circle cx="69" cy="40" r="5" fill="#F7D3B3"/>
+    <ellipse cx="50" cy="52" rx="12" ry="10" fill="#F7D3B3"/>
+    ${eye(44,44,2.8)}${eye(56,44,2.8)}<ellipse cx="50" cy="50" rx="2.6" ry="2" fill="${C.ink}"/>
+    ${smile(50,57,5)}
+    <path d="M30 74 q-14 4 -12 16 M70 74 q14 4 12 16" stroke="#B5794F" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+
+  CH.chick = () => `
+    <ellipse cx="50" cy="66" rx="22" ry="19" fill="#FFD93B"/>
+    <circle cx="54" cy="42" r="15" fill="#FFD93B"/>
+    <path d="M68 42 l10 4 l-10 5 z" fill="${C.orange}"/>
+    ${eye(58,39,2.6)}${blush(46,48)}
+    <path d="M40 84 v6 M56 84 v6" stroke="${C.orange}" stroke-width="3" stroke-linecap="round"/>
+    <path d="M40 56 q-10 -6 -14 2 q10 6 14 -2" fill="#F2C21F"/>`;
+
   CH.wave = () => `<path d="M0 30 q14 -16 28 0 t28 0 t28 0 t28 0" stroke="#FFFFFF" stroke-width="5" fill="none" opacity=".7"/>`;
 
   /* ---------------- scene ---------------- */
