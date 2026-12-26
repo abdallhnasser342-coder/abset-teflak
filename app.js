@@ -334,7 +334,7 @@ routes.stories = function(){
       ${STORIES.map(s=>{
         const lock = !window.COMMERCE.hasAccess('story:'+s.id);
         return `<button class="story-card" data-go="#/story/${s.id}" data-test="story-${s.id}">
-          <div class="sc-art">${ART.scene(s.pages[0].s)}</div>
+          <div class="sc-art">${(window.COVERS&&window.COVERS[s.id])?`<img src="${window.COVERS[s.id]}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:18px">`:ART.scene(s.pages[0].s)}</div>
           <div class="sc-ti">${esc(s.title)} ${lock?'🔒 '+window.COMMERCE.priceLabel('story:'+s.id):''}</div>
         </button>`;
       }).join('')}
@@ -363,7 +363,10 @@ routes.story = function(id){
   screen().appendChild(wrap);
   function paint(say){
     const p = st.pages[page];
-    $('#rArt',wrap).innerHTML = ART.scene(p.s);
+    const cov = (window.COVERS && window.COVERS[st.id]) || null;
+    $('#rArt',wrap).innerHTML = cov
+      ? `<img src="${cov}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:22px">`
+      : ART.scene(p.s);
     $('#rText',wrap).textContent = p.t;
     $('#rDots',wrap).innerHTML = st.pages.map((_,i)=>`<i class="${i===page?'on':''}"></i>`).join('');
     if (say && !(window.AUDIO_MAP && window.AUDIO_MAP.stories && window.AUDIO_MAP.stories[st.id])) speak(p.t);

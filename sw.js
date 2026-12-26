@@ -1,4 +1,4 @@
-const CACHE = 'abset-v4';
+const CACHE = 'abset-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -58,6 +58,10 @@ const ASSETS = [
   './story-turtle-race.mp3',
   './story-yasmin-butterfly.mp3',
   './audio-map.js',
+  './covers.js',
+  './cat-star.webp',
+  './salma-lemon.webp',
+  './bulbul-song.webp',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',

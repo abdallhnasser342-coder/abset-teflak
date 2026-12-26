@@ -1,5 +1,5 @@
 window.COVERS = {
-  'cat-star': 'covers/cat-star.webp',
-  'salma-lemon': 'covers/salma-lemon.webp',
-  'bulbul-song': 'covers/bulbul-song.webp'
+  'cat-star': 'cat-star.webp',
+  'salma-lemon': 'salma-lemon.webp',
+  'bulbul-song': 'bulbul-song.webp'
 };
