@@ -5,6 +5,7 @@ window.COVERS = {
   'chick-fly': 'chick-fly.webp',
   'duck-lost': 'duck-lost.webp',
   'elephant-sneeze': 'elephant-sneeze.webp',
+  'grandpa-apple': 'grandpa-apple.webp',
   'habiba-sea': 'habiba-sea.webp',
   'lion-water': 'lion-water.webp',
   'moon-night': 'moon-night.webp',
