@@ -411,9 +411,9 @@ routes.letters = function(){
         <div class="letter-emoji">${L.emoji}</div>
         <div class="letter-word" style="font-size:26px">${esc(L.word)}</div>
       </div>
+            ${L.snd?'<button class="btn teal wide mt10" id="lsay">🔊 اسمع صوت '+esc(L.word)+'</button>':''}
       <div class="learn-nav">
         <button class="btn ghost sm" id="lprev">→ السابق</button>
-        ${L.snd?'<button class="btn teal sm" id="lsay">🔊 صوت '+esc(L.word)+'</button>':''}
         <button class="btn sm" id="lnext">التالي ←</button>
       </div>
       <div class="dots mt14">${LETTERS.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>`;
