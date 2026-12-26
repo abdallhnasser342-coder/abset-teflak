@@ -226,7 +226,7 @@ const TILES = [
   {id:'gifts',    lb:'هدايا',           ic:'manners',  cls:'t-coral', go:'#/gifts'},
   {id:'rewards',  lb:'نجومي وجوائزي',   ic:'rewards',  cls:'t-sun',   go:'#/rewards'},
   {id:'quran',    lb:'سور وأذكار',      ic:'manners',  cls:'t-grass', go:'#/quran'},
-  {id:'quiz',     lb:'أسئلة وألعاب ذكاء', ic:'find',   cls:'t-sun',   go:'#/quiz'},
+  {id:'quiz',     lb:'أسئلة وألعاب', ic:'find',   cls:'t-sun',   go:'#/quiz'},
   {id:'store',    lb:'المتجر (للماما)', ic:'store',    cls:'t-sky',   go:'#/store', parent:true}
 ];
 
