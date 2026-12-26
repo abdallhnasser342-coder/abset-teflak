@@ -504,7 +504,8 @@ routes.shapes = function(){
 const ANIMAL_SOUNDS = {
   'قِطَّة':'animal-cat.mp3', 'كَلْب':'animal-dog.mp3', 'بَقَرَة':'animal-cow.mp3', 'خَرُوف':'animal-sheep.mp3',
   'عُصْفُور':'animal-bird.mp3', 'حُصَان':'animal-horse.mp3', 'فِيل':'animal-elephant.mp3', 'نَحْلَة':'animal-bee.mp3',
-  'بَطَّة':'animal-duck.mp3', 'ضِفْدَع':'animal-frog.mp3', 'أَسَد':'animal-lion-call.mp3'
+  'بَطَّة':'animal-duck.mp3', 'ضِفْدَع':'animal-frog.mp3', 'أَسَد':'animal-lion-call.mp3',
+  'دِيك':'animal-rooster.mp3'
 };
 let _animalAudio = null;
 function playAnimalFile(f){
