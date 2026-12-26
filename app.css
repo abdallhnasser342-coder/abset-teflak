@@ -80,6 +80,9 @@ img,svg{display:block;max-width:100%}
   position:absolute;top:6px;left:6px;background:rgba(255,255,255,.92);
   border-radius:999px;font-size:10px;font-weight:800;padding:1px 7px;color:var(--ink-soft)
 }
+.gcard .tile-badge{
+  position:static;display:block;margin:6px auto 0;width:max-content;background:rgba(255,255,255,.95)
+}
 .t-coral{background:linear-gradient(160deg,#FFD9CC,#FFB59C)}
 .t-teal{background:linear-gradient(160deg,#CFF3EE,#9FE3D9)}
 .t-sun{background:linear-gradient(160deg,#FFEFC2,#FFD97A)}
